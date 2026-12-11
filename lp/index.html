@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anak Pinter — Ngaji & Calistung di Rumah bareng Andi & Intan</title>
+<meta name="claude:search" content="Landing page jualan aplikasi belajar anak Anak Pinter: ngaji, calistung, dan bahasa Inggris bareng Andi dan Intan. Pengunjung melihat isi materi, cara belajar, contoh soal interaktif, harga sekali bayar, dan tanya jawab. Tampilan ceria krem, toska, dan kuning dengan potongan video modul.">
+<meta name="description" content="40 modul video belajar Ngaji, Doa, Surat Pendek, Membaca, Menulis, Berhitung & Bahasa Inggris untuk anak TK–SD awal. Ada soal bergambar, video pembahasan, panduan Ayah/Bunda, medali & sertifikat.">
+<meta property="og:title" content="Anak Pinter — Ngaji & Calistung bareng Andi & Intan">
+<meta property="og:description" content="40 modul video + 273 soal bergambar + video pembahasan tiap soal. Belajar seru di rumah, Ayah/Bunda ikut membimbing.">
+<meta property="og:image" content="aset/frame-ngaji-1.jpg">
+<meta name="theme-color" content="#FFF6E0">
+<link rel="icon" href="aset/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --krem:#FFF6E0;--krem2:#FFEFC9;--tinta:#1F2A44;--tinta2:#4A5672;--abu:#8C93A6;
+  --toska:#2BB39A;--toska-tua:#1E8C78;--kuning:#FFC93C;--kuning-tua:#E8A800;--pink:#FF8FAB;--biru:#6EC1EE;--ungu:#A98BEA;--merah:#F26B5B;
+  --judul:'Baloo 2',system-ui,sans-serif;--badan:'Nunito',system-ui,sans-serif;
+  --bayang:0 4px 0 rgba(31,42,68,.08),0 14px 34px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--badan);background:var(--krem);color:var(--tinta);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--judul);line-height:1.12;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+.wadah{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.label{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--toska-tua);margin-bottom:12px}
+.judul-sek{font-size:clamp(30px,4.4vw,46px);max-width:20ch}
+.sub-sek{color:var(--tinta2);max-width:60ch;margin:14px 0 0;font-size:18px}
+.tengah{text-align:center}.tengah .judul-sek,.tengah .sub-sek{margin-inline:auto}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:18px;padding:16px 28px;border-radius:999px;background:var(--kuning);color:var(--tinta);box-shadow:0 5px 0 var(--kuning-tua);transition:transform .1s,box-shadow .1s;border:0;cursor:pointer}
+.tombol:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--kuning-tua)}
+.tombol:active{transform:translateY(3px);box-shadow:0 2px 0 var(--kuning-tua)}
+.tombol.hijau{background:var(--toska);color:#fff;box-shadow:0 5px 0 var(--toska-tua)}
+.tombol.hijau:hover{box-shadow:0 7px 0 var(--toska-tua)}
+.tombol.garis{background:#fff;box-shadow:0 0 0 2px var(--tinta) inset,0 5px 0 var(--tinta)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,246,224,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,42,68,.06)}
+.nav .wadah{display:flex;align-items:center;justify-content:space-between;height:68px}
+.merek{display:flex;align-items:center;gap:10px;font-family:var(--judul);font-weight:800;font-size:22px}
+.merek img{width:40px;height:40px;border-radius:12px}
+.nav nav{display:flex;gap:26px;font-weight:800;color:var(--tinta2);font-size:15px}
+.nav nav a:hover{color:var(--tinta)}
+.nav .tombol{font-size:15px;padding:10px 20px}
+@media(max-width:860px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:56px 0 80px;position:relative;overflow:hidden}
+.hero .wadah{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);letter-spacing:-.01em}
+.hero h1 .stabilo{background:linear-gradient(transparent 58%,var(--kuning) 58% 90%,transparent 90%);padding:0 4px}
+.hero .lead{font-size:19px;color:var(--tinta2);margin:20px 0 28px;max-width:34em}
+.aksi{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.catatan-kecil{font-size:14px;color:var(--abu);font-weight:700;margin-top:14px}
+.angka{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.angka div{background:#fff;border-radius:16px;padding:10px 16px;box-shadow:var(--bayang)}
+.angka b{display:block;font-family:var(--judul);font-size:26px;line-height:1.1;color:var(--toska-tua)}
+.angka span{font-size:13px;font-weight:800;color:var(--tinta2)}
+.layar{position:relative}
+.tv{background:var(--tinta);border-radius:26px;padding:12px;box-shadow:0 10px 0 #0f1628,0 30px 60px rgba(31,42,68,.25);transform:rotate(1.5deg)}
+.tv img{border-radius:16px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.tv2{position:absolute;width:52%;left:-8%;bottom:-16%;transform:rotate(-5deg);padding:8px;border-radius:20px;background:#fff;box-shadow:var(--bayang)}
+.tv2 img{border-radius:13px}
+.bintang-maskot{position:absolute;width:118px;right:-18px;top:-50px;animation:goyang 3s ease-in-out infinite}
+@keyframes goyang{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
+.gelembung{position:absolute;right:6%;bottom:-11%;background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:var(--bayang)}
+.gelembung::before{content:"";position:absolute;top:-8px;left:26px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+@media(max-width:860px){
+  .hero .wadah{grid-template-columns:1fr;gap:70px}
+  .layar{margin:0 10px 50px}
+  .bintang-maskot{width:86px;right:-6px;top:-40px}
+}
+
+/* masalah */
+.masalah{background:#fff}
+.kartu3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.kartu{background:var(--krem);border-radius:24px;padding:28px}
+.kartu .ik{font-size:34px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:#fff;margin-bottom:16px}
+.kartu h3{font-size:22px;margin-bottom:8px}
+.kartu p{margin:0;color:var(--tinta2)}
+.jawab{margin-top:40px;display:flex;align-items:center;gap:22px;background:var(--toska);color:#fff;border-radius:26px;padding:24px 30px}
+.jawab img{width:92px;flex:none}
+.jawab p{margin:0;font-size:19px;font-weight:700}
+.jawab b{font-family:var(--judul);font-size:24px;display:block;line-height:1.2}
+@media(max-width:860px){.kartu3{grid-template-columns:1fr}.jawab{flex-direction:column;text-align:center}}
+
+/* alur */
+.alur{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:50px;counter-reset:l}
+.langkah{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:var(--bayang);position:relative}
+.langkah::before{counter-increment:l;content:counter(l);position:absolute;top:-16px;left:18px;width:36px;height:36px;border-radius:50%;background:var(--tinta);color:#fff;font-family:var(--judul);font-weight:800;display:grid;place-items:center}
+.langkah img{width:76px;margin:4px 0 10px}
+.langkah h3{font-size:19px;margin-bottom:6px}
+.langkah p{margin:0;font-size:15px;color:var(--tinta2)}
+.langkah.ortu{background:var(--krem2)}
+.langkah.ortu .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:900;background:var(--pink);color:#fff;padding:2px 9px;border-radius:999px}
+@media(max-width:980px){.alur{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.alur{grid-template-columns:1fr}}
+
+/* kurikulum */
+.kurikulum{background:var(--tinta);color:#fff}
+.kurikulum .label{color:var(--kuning)}
+.kurikulum .sub-sek{color:#C9D0E2}
+.tab{display:flex;gap:10px;flex-wrap:wrap;margin:40px 0 24px}
+.tab button{font:inherit;font-weight:900;font-size:16px;border:0;cursor:pointer;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);color:#C9D0E2;display:flex;gap:8px;align-items:center}
+.tab button[aria-selected=true]{background:var(--kuning);color:var(--tinta)}
+.tab button small{font-size:12px;opacity:.75}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+.panel[hidden]{display:none}
+.panel img.cuplik{border-radius:18px;aspect-ratio:16/9;object-fit:cover;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.panel .gaya{margin-top:12px;font-size:14px;color:#AEB7CD;font-weight:700}
+.daftar{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.daftar li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px;font-weight:800}
+.daftar li.segera{opacity:.55}
+.daftar li em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;background:rgba(255,255,255,.12);padding:2px 10px;border-radius:999px}
+.daftar li span{flex:none;font-family:var(--judul);font-size:14px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--toska);color:#fff}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+
+/* dua gaya */
+.galeri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.galeri figure{margin:0;background:#fff;border-radius:20px;padding:8px;box-shadow:var(--bayang)}
+.galeri img{border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.galeri figcaption{font-weight:800;font-size:14px;color:var(--tinta2);padding:8px 8px 4px}
+@media(max-width:860px){.galeri{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.galeri{grid-template-columns:1fr}}
+
+/* soal */
+.soal-demo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hp{background:#fff;border-radius:30px;padding:26px;box-shadow:var(--bayang);max-width:420px;margin-inline:auto;width:100%}
+.hp .atas{display:flex;justify-content:space-between;font-weight:900;font-size:13px;color:var(--abu);margin-bottom:14px}
+.hp .tanya{font-family:var(--judul);font-size:24px;line-height:1.25;margin-bottom:16px}
+.benda{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--krem);border-radius:18px;padding:18px;font-size:30px;margin-bottom:18px}
+.benda span{white-space:nowrap}
+@media(max-width:520px){.benda{font-size:22px;gap:8px;padding:16px 8px}}
+.benda i{font-style:normal;font-family:var(--judul);font-size:26px;color:var(--tinta2)}
+.pilihan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pilihan button{font:inherit;font-family:var(--judul);font-size:28px;font-weight:800;border:0;cursor:pointer;border-radius:16px;padding:12px 0;background:var(--krem2);box-shadow:0 4px 0 #E8D7A8;color:var(--tinta);transition:transform .08s}
+.pilihan button:active{transform:translateY(3px)}
+.pilihan button.benar{background:var(--toska);color:#fff;box-shadow:0 4px 0 var(--toska-tua)}
+.pilihan button.salah{background:var(--merah);color:#fff;box-shadow:0 4px 0 #c24d40}
+.umpan{margin-top:16px;min-height:52px;font-weight:800;font-size:15px;color:var(--tinta2);display:flex;gap:10px;align-items:center}
+.umpan img{width:44px}
+.ceklis{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ceklis li{display:flex;gap:12px;font-weight:700}
+.ceklis li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--toska);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+@media(max-width:860px){.soal-demo{grid-template-columns:1fr}}
+
+/* ortu */
+.ortu{background:#fff}
+.ortu .wadah{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.rangkuman{background:var(--krem);border-radius:26px;padding:26px;position:relative}
+.rangkuman img.mask{position:absolute;width:100px;right:-14px;top:-50px}
+.rangkuman h4{font-family:var(--judul);font-size:20px;margin:0 0 4px}
+.rangkuman .kecil{font-size:13px;font-weight:900;color:var(--toska-tua);letter-spacing:.08em;text-transform:uppercase}
+.rangkuman ol{margin:12px 0 16px;padding-left:20px;color:var(--tinta2);font-weight:600}
+.nilai-ortu{display:flex;gap:8px;flex-wrap:wrap}
+.nilai-ortu span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.nilai-ortu span.on{background:var(--toska);color:#fff}
+@media(max-width:860px){.ortu .wadah{grid-template-columns:1fr}}
+
+/* hadiah */
+.hadiah .wadah{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.sertifikat{border-radius:16px;box-shadow:0 20px 50px rgba(31,42,68,.2);transform:rotate(-2deg);border:8px solid #fff}
+.medali{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.medali div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--bayang);font-weight:800;font-size:13px}
+.medali div b{display:block;font-size:30px;line-height:1.2}
+@media(max-width:860px){.hadiah .wadah{grid-template-columns:1fr}.medali{grid-template-columns:1fr 1fr}}
+
+/* plus */
+.plus{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.plus div{background:#fff;border-radius:20px;padding:22px}
+.plus b{display:block;font-family:var(--judul);font-size:19px;margin:8px 0 4px}
+.plus p{margin:0;font-size:15px;color:var(--tinta2)}
+.plus .e{font-size:28px}
+@media(max-width:860px){.plus{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.plus{grid-template-columns:1fr}}
+
+/* harga */
+.harga{background:var(--toska);color:#fff;position:relative;overflow:hidden}
+.harga .label{color:var(--kuning)}
+.paket{background:#fff;color:var(--tinta);border-radius:30px;padding:36px;max-width:560px;margin:40px auto 0;box-shadow:0 10px 0 var(--toska-tua);position:relative}
+.paket img.pita{position:absolute;width:110px;right:-26px;top:-56px}
+.paket h3{font-size:28px}
+.paket .nominal{font-family:var(--judul);font-weight:800;font-size:52px;line-height:1;margin:16px 0 4px;color:var(--toska-tua)}
+.paket .coret{text-decoration:line-through;color:var(--abu);font-weight:800}
+.paket .ket{color:var(--tinta2);font-weight:700;font-size:15px}
+.paket .tombol{width:100%;margin-top:24px;font-size:20px}
+.paket .ceklis{margin-top:22px}
+
+/* faq */
+.faq{max-width:780px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:18px;padding:4px 22px;box-shadow:var(--bayang)}
+.faq summary{cursor:pointer;font-weight:900;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:var(--judul);font-size:26px;line-height:1;color:var(--toska)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--tinta2)}
+
+/* penutup */
+.penutup{text-align:center;padding-bottom:110px}
+.penutup img{width:150px;margin:0 auto 10px}
+footer{background:var(--tinta);color:#AEB7CD;padding:30px 0;font-size:14px}
+footer .wadah{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+
+.muncul{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.muncul.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none}.bintang-maskot{animation:none}html{scroll-behavior:auto}}
+
+.cta-hp{display:none}
+@media(max-width:640px){
+  section{padding:64px 0}
+  .cta-hp{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;transform:translateY(130%);transition:transform .3s}
+  .cta-hp.on{transform:none}
+  .cta-hp .tombol{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wadah">
+    <a href="#" class="merek"><img src="aset/ikon-192.png" alt="">Anak Pinter</a>
+    <nav>
+      <a href="#cara">Cara Belajar</a>
+      <a href="#materi">Materi</a>
+      <a href="#ortu">Untuk Ayah/Bunda</a>
+      <a href="#faq">Tanya Jawab</a>
+    </nav>
+    <a class="tombol js-cta" href="#harga">Mulai Belajar</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wadah">
+    <div>
+      <span class="label">Ngaji · Calistung · Inggris · TK–SD awal</span>
+      <h1>Belajar ngaji &amp; calistung yang bikin anak <span class="stabilo">minta lagi</span></h1>
+      <p class="lead">Andi &amp; Intan mengajak si kecil mengenal hijaiyah, doa harian, surat pendek, membaca, menulis, berhitung, sampai bahasa Inggris lewat video seru. Setelah nonton, anak mengerjakan soal bergambar. Kalau jawabannya salah, ada video yang menjelaskan.</p>
+      <div class="aksi">
+        <a class="tombol js-cta" href="#harga">Mulai Belajar Sekarang</a>
+        <a class="tombol garis" href="#materi">Lihat Materinya</a>
+      </div>
+      <p class="catatan-kecil">Langsung dibuka di HP, tablet, atau laptop. Tanpa iklan, tanpa instal.</p>
+      <div class="angka">
+        <div><b>40</b><span>modul video</span></div>
+        <div><b>273</b><span>soal bergambar</span></div>
+        <div><b>273</b><span>video pembahasan</span></div>
+        <div><b>2,5 jam+</b><span>video materi</span></div>
+      </div>
+    </div>
+    <div class="layar">
+      <img class="bintang-maskot" src="aset/hore.png" alt="">
+      <div class="tv"><img src="aset/frame-ngaji-1.jpg" alt="Cuplikan video Ngaji: Andi dan Intan belajar ta'awudz dan basmalah"></div>
+      <div class="tv2"><img src="aset/frame-berhitung-1.jpg" alt="Cuplikan video Berhitung gaya pixel"></div>
+      <div class="gelembung">“Ayo hitung bareng!” 🎮</div>
+    </div>
+  </div>
+</section>
+
+<!-- MASALAH -->
+<section class="masalah">
+  <div class="wadah tengah">
+    <span class="label">Kenal sama situasi ini, Bun?</span>
+    <h2 class="judul-sek">Anak mau belajar, asal caranya pas</h2>
+    <div class="kartu3" style="text-align:left">
+      <div class="kartu muncul"><div class="ik">📱</div><h3>Lebih betah nonton daripada belajar</h3><p>Lima menit buka buku, langsung minta HP. Belajarnya baru nempel kalau rasanya kayak nonton.</p></div>
+      <div class="kartu muncul"><div class="ik">🤔</div><h3>Bingung mulai dari mana</h3><p>Hijaiyah dulu atau doa dulu? Huruf dulu atau suku kata? Urutan materinya nggak jelas.</p></div>
+      <div class="kartu muncul"><div class="ik">⏰</div><h3>Waktu mendampingi terbatas</h3><p>Ayah/Bunda mau ikut mengajar, tapi capek kalau harus menyiapkan materi sendiri setiap hari.</p></div>
+    </div>
+    <div class="jawab muncul" style="text-align:left">
+      <img src="aset/semangat.png" alt="">
+      <p><b>Anak Pinter menyiapkan semuanya, Ayah/Bunda tinggal mendampingi.</b>Materi sudah urut dari level paling dasar. Setiap level punya video, panduan untuk orang tua, soal, dan pembahasan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARA BELAJAR -->
+<section id="cara">
+  <div class="wadah">
+    <div class="tengah">
+      <span class="label">Cara belajarnya</span>
+      <h2 class="judul-sek">5 langkah di setiap level</h2>
+      <p class="sub-sek">Urutannya tetap supaya anak benar-benar paham sebelum naik level. Level berikutnya baru terbuka kalau level sebelumnya selesai.</p>
+    </div>
+    <div class="alur">
+      <div class="langkah muncul"><img src="aset/baca.png" alt=""><h3>Tonton video</h3><p>Andi &amp; Intan menjelaskan materi lewat cerita dan permainan.</p></div>
+      <div class="langkah ortu muncul"><span class="tag">Ayah/Bunda</span><img src="aset/ortu.png" alt=""><h3>Rangkuman bareng</h3><p>Ayah/Bunda membacakan rangkuman dan membimbing latihan pakai benda di rumah.</p></div>
+      <div class="langkah muncul"><img src="aset/tanya.png" alt=""><h3>Kerjakan soal</h3><p>Soal pilihan ganda bergambar, jadi anak yang belum lancar membaca pun bisa menjawab.</p></div>
+      <div class="langkah muncul"><img src="aset/semangat.png" alt=""><h3>Tonton pembahasan</h3><p>Setiap soal punya video pembahasan: kenapa jawabannya benar dan pilihan lain salah.</p></div>
+      <div class="langkah muncul"><img src="aset/piala.png" alt=""><h3>Dapat medali</h3><p>Nilai jadi medali dan bintang. Lanjut ke level berikutnya dengan semangat.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KURIKULUM -->
+<section class="kurikulum" id="materi">
+  <div class="wadah">
+    <span class="label">Isi materi</span>
+    <h2 class="judul-sek">40 modul, dari yang paling dasar</h2>
+    <p class="sub-sek">Tujuh pelajaran yang bisa dipilih bebas. Di dalam setiap pelajaran, levelnya berurutan.</p>
+
+    <div class="tab" role="tablist" id="tab"></div>
+    <div id="panel"></div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section>
+  <div class="wadah">
+    <div class="tengah">
+      <span class="label">Intip videonya</span>
+      <h2 class="judul-sek">Dua dunia, satu teman belajar</h2>
+      <p class="sub-sek">Berhitung &amp; Menulis tampil seperti game pixel, lengkap dengan level dan koin. Ngaji, Doa, Membaca, dan Bahasa Inggris tampil lembut seperti mainan clay. Andi &amp; Intan ada di semuanya.</p>
+    </div>
+    <div class="galeri">
+      <figure class="muncul"><img src="aset/frame-berhitung-1.jpg" alt="Video berhitung gaya pixel" loading="lazy"><figcaption>🎮 Berhitung: maju tiga kali</figcaption></figure>
+      <figure class="muncul"><img src="aset/frame-menulis-2.jpg" alt="Video menulis angka gaya pixel" loading="lazy"><figcaption>✏️ Menulis: angka 7</figcaption></figure>
+      <figure class="muncul"><img src="aset/frame-membaca-3.jpg" alt="Video membaca suku kata" loading="lazy"><figcaption>📖 Membaca: suku kata ja-ji-ju</figcaption></figure>
+      <figure class="muncul"><img src="aset/frame-ngaji-1.jpg" alt="Video ngaji ta'awudz dan basmalah" loading="lazy"><figcaption>🕌 Ngaji: adab sebelum mengaji</figcaption></figure>
+      <figure class="muncul"><img src="aset/frame-surat-1.jpg" alt="Video surat Al-Fatihah" loading="lazy"><figcaption>📿 Surat pendek: Al-Fatihah</figcaption></figure>
+      <figure class="muncul"><img src="aset/frame-inggris-1.jpg" alt="Video bahasa Inggris: Good morning" loading="lazy"><figcaption>🔤 Inggris: Good morning</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SOAL DEMO -->
+<section style="padding-top:0">
+  <div class="wadah soal-demo">
+    <div>
+      <span class="label">Coba satu soal</span>
+      <h2 class="judul-sek">Salah jawab? Justru di situ anak belajar</h2>
+      <p class="sub-sek">Soalnya pakai gambar dan pilihan besar yang mudah ditekan jari kecil. Setiap jawaban salah dijelaskan lewat video pendek, jadi anak tahu letak salahnya.</p>
+      <ul class="ceklis">
+        <li>273 soal, setiap soal punya video pembahasan sendiri</li>
+        <li>Gambar dan angka besar, cocok untuk anak yang belum lancar membaca</li>
+        <li>Pembahasan juga menjelaskan kenapa pilihan lain kurang tepat</li>
+      </ul>
+    </div>
+    <div class="hp muncul">
+      <div class="atas"><span>BERHITUNG · LEVEL 1-4</span><span>Soal 1/3</span></div>
+      <div class="tanya">Ada 4 bola, ditambah 2 bola. Jadi berapa?</div>
+      <div class="benda"><span>⚽⚽⚽⚽</span><i>+</i><span>⚽⚽</span></div>
+      <div class="pilihan" id="pilihan">
+        <button data-v="2">2</button><button data-v="6">6</button><button data-v="42">42</button>
+      </div>
+      <div class="umpan" id="umpan">Ketuk salah satu jawaban 👆</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORTU -->
+<section class="ortu" id="ortu">
+  <div class="wadah">
+    <div class="rangkuman muncul">
+      <img class="mask" src="aset/ortu.png" alt="">
+      <span class="kecil">Rangkuman untuk Ayah/Bunda</span>
+      <h4>Angka 1–5 &amp; Menghitung Benda</h4>
+      <p style="margin:6px 0 0;color:var(--tinta2);font-size:15px"><b>Bacakan:</b> “Kalau menghitung, tunjuk pelan-pelan. Satu benda dihitung satu kali saja, ya.”</p>
+      <ol>
+        <li><b>Hitung Sendok:</b> taruh 4 sendok berjajar di meja.</li>
+        <li>Minta anak menunjuk dan menggeser satu per satu sambil menghitung.</li>
+        <li>Tanyakan, “Jadi ada berapa sendok?”</li>
+      </ol>
+      <div class="nilai-ortu"><span>😅 Belum bisa</span><span>🙂 Dengan bantuan</span><span class="on">🤩 Bisa sendiri</span></div>
+    </div>
+    <div>
+      <span class="label">Untuk Ayah/Bunda</span>
+      <h2 class="judul-sek">Ayah/Bunda tetap jadi guru pertamanya</h2>
+      <p class="sub-sek">Anak Pinter tidak dibuat untuk menggantikan orang tua. Setelah video, ada rangkuman singkat yang tinggal dibacakan dan latihan memakai barang di rumah seperti sendok, jari, atau buah.</p>
+      <ul class="ceklis">
+        <li>Kalimat yang tinggal dibacakan, tanpa perlu menyiapkan materi</li>
+        <li>Latihan langkah demi langkah memakai benda sehari-hari</li>
+        <li>Ayah/Bunda menilai sendiri: belum bisa, dengan bantuan, atau bisa sendiri</li>
+        <li>Pertanyaan pancingan untuk mengecek pemahaman anak</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HADIAH -->
+<section class="hadiah">
+  <div class="wadah">
+    <div>
+      <span class="label">Biar makin semangat</span>
+      <h2 class="judul-sek">Medali di tiap level, sertifikat di akhir pelajaran</h2>
+      <p class="sub-sek">Setiap level yang selesai memberi medali sesuai nilai. Bintang terkumpul, dan anak bisa lihat sendiri seberapa jauh ia sudah belajar.</p>
+      <div class="medali">
+        <div><b>🥇</b>Juara Emas</div>
+        <div><b>🥈</b>Juara Perak</div>
+        <div><b>🥉</b>Juara Perunggu</div>
+        <div><b>🎗️</b>Pejuang Hebat</div>
+      </div>
+    </div>
+    <img class="sertifikat muncul" src="aset/sertifikat.jpg" alt="Contoh sertifikat Anak Pinter pelajaran Berhitung" loading="lazy">
+  </div>
+</section>
+
+<!-- PLUS -->
+<section style="padding-top:0">
+  <div class="wadah">
+    <div class="tengah">
+      <span class="label">Yang Ayah/Bunda dapat</span>
+      <h2 class="judul-sek">Aman dan praktis untuk si kecil</h2>
+    </div>
+    <div class="plus">
+      <div class="muncul"><span class="e">🚫</span><b>Tanpa iklan</b><p>Tidak ada iklan atau video lain yang tiba-tiba muncul.</p></div>
+      <div class="muncul"><span class="e">🎙️</span><b>Bacaan Arab asli</b><p>Bunyi huruf hijaiyah dari rekaman ustadz, bacaan surat pendek dari rekaman murottal.</p></div>
+      <div class="muncul"><span class="e">📲</span><b>Bisa di HP</b><p>Dibuka lewat browser dan bisa dipasang di layar utama seperti aplikasi.</p></div>
+      <div class="muncul"><span class="e">🧭</span><b>Progres tersimpan</b><p>Nilai, medali, dan level terakhir tersimpan di perangkat yang dipakai.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="harga" id="harga">
+  <div class="wadah tengah">
+    <span class="label">Mulai hari ini</span>
+    <h2 class="judul-sek">Satu akses untuk semua modul</h2>
+    <div class="paket" style="text-align:left">
+      <img class="pita" src="aset/piala.png" alt="">
+      <h3>Anak Pinter: Ngaji &amp; Calistung</h3>
+      <div id="blokHarga">
+        <div class="nominal" id="harga-nominal"></div>
+        <div><span class="coret" id="harga-coret"></span> <span class="ket" id="harga-ket"></span></div>
+      </div>
+      <ul class="ceklis">
+        <li>40 modul: Ngaji, Doa, Surat Pendek, Membaca, Menulis, Berhitung, Bahasa Inggris</li>
+        <li>Lebih dari 2,5 jam video materi bersama Andi &amp; Intan</li>
+        <li>273 soal bergambar + 273 video pembahasan</li>
+        <li>Rangkuman &amp; panduan latihan untuk Ayah/Bunda</li>
+        <li>Medali tiap level &amp; sertifikat tiap pelajaran</li>
+      </ul>
+      <a class="tombol js-cta" id="tombolBeli" href="#">Mulai Belajar</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wadah">
+    <div class="tengah">
+      <span class="label">Tanya jawab</span>
+      <h2 class="judul-sek">Yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Untuk anak umur berapa?</summary><p>Untuk anak usia TK sampai SD kelas awal. Setiap pelajaran mulai dari level paling dasar (mengenal angka, mengenal huruf, adab mengaji), lalu naik pelan-pelan sampai perkalian sederhana, memahami bacaan, dan tajwid dasar.</p></details>
+      <details><summary>Bayarnya bulanan?</summary><p>Tidak. Cukup sekali bayar Rp129.000 untuk membuka semua modul yang tersedia, tanpa biaya langganan bulanan.</p></details>
+      <details><summary>Perlu instal aplikasi?</summary><p>Tidak perlu. Anak Pinter dibuka lewat browser di HP, tablet, atau laptop. Kalau mau, bisa dipasang ke layar utama HP supaya bentuknya seperti aplikasi.</p></details>
+      <details><summary>Anak saya belum bisa membaca, bisa ikut?</summary><p>Bisa. Materi disampaikan lewat video bersuara, dan soalnya memakai gambar serta pilihan jawaban yang besar. Ayah/Bunda juga bisa membacakan soalnya.</p></details>
+      <details><summary>Bagaimana dengan bacaan Arabnya?</summary><p>Bunyi huruf hijaiyah memakai potongan rekaman ustadz, dan bacaan surat pendek memakai rekaman murottal, bukan suara buatan. Tulisan Arab ditampilkan besar dan jelas di layar.</p></details>
+      <details><summary>Ada pelajaran bahasa Inggrisnya?</summary><p>Ada, 9 modul: sapaan, angka 1–10, warna, hewan, buah, anggota tubuh, keluarga, benda di rumah &amp; sekolah, sampai alfabet A–Z. Andi &amp; Intan menjelaskan dalam bahasa Indonesia, lalu anak diajak mendengar dan menirukan kata bahasa Inggrisnya.</p></details>
+      <details><summary>Harus berurutan atau boleh loncat?</summary><p>Antar pelajaran bebas, misalnya hari ini Berhitung lalu besok Ngaji. Di dalam satu pelajaran, level berikutnya baru terbuka setelah level sebelumnya selesai supaya dasarnya kuat.</p></details>
+      <details><summary>Progres anak tersimpan di mana?</summary><p>Di perangkat dan browser yang dipakai belajar. Sebaiknya anak belajar di HP atau tablet yang sama supaya nilai dan medalinya tidak hilang.</p></details>
+      <details><summary>Berapa lama sekali belajar?</summary><p>Satu video materi rata-rata 3–7 menit. Ditambah rangkuman dan soal, satu sesi sekitar 15 menit, pas untuk rentang fokus anak.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="penutup">
+  <div class="wadah">
+    <img src="aset/hore.png" alt="">
+    <h2 class="judul-sek" style="margin:0 auto">Yuk, mulai level pertamanya hari ini</h2>
+    <p class="sub-sek" style="margin-inline:auto">Andi &amp; Intan sudah menunggu. Lima belas menit sehari sudah cukup untuk mulai.</p>
+    <p style="margin-top:28px"><a class="tombol js-cta" href="#harga">Mulai Belajar Sekarang</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wadah">
+    <span><b>Anak Pinter</b> · Ngaji &amp; Calistung · oleh jadianakpinter</span>
+    <span>© 2026 jadianakpinter</span>
+  </div>
+</footer>
+
+<div class="cta-hp" id="ctaHp"><a class="tombol js-cta" href="#harga">Mulai Belajar Sekarang</a></div>
+
+<script>
+/* ===== ATUR DI SINI =====
+   HARGA kosong ("") = blok harga disembunyikan, tombol langsung buka app.
+   LINK_BELI kosong = tombol beli diarahkan ke APP. */
+const ATUR = {
+  HARGA: "Rp129.000",
+  HARGA_CORET: "Rp199.000",
+  KETERANGAN: "sekali bayar, tanpa langganan",
+  LINK_BELI: "",        // contoh: link checkout
+  APP: "https://jadilebihfit.github.io/anakpintar/",
+  TEKS_TOMBOL_GRATIS: "Mulai Belajar Gratis"
+};
+
+(function () {
+  const beli = document.getElementById('tombolBeli');
+  if (ATUR.HARGA) {
+    document.getElementById('harga-nominal').textContent = ATUR.HARGA;
+    document.getElementById('harga-coret').textContent = ATUR.HARGA_CORET;
+    document.getElementById('harga-ket').textContent = ATUR.KETERANGAN;
+    beli.textContent = 'Beli Akses Sekarang';
+    beli.href = ATUR.LINK_BELI || ATUR.APP;
+  } else {
+    document.getElementById('blokHarga').hidden = true;
+    beli.textContent = ATUR.TEKS_TOMBOL_GRATIS;
+    beli.href = ATUR.APP;
+  }
+  if (beli.href.startsWith('http')) { beli.target = '_blank'; beli.rel = 'noopener'; }
+})();
+
+/* kurikulum */
+const MATERI = [
+  { id: 'ngaji', nama: 'Ngaji', e: '🕌', img: 'frame-ngaji-1.jpg', gaya: 'Gaya clay 3D · pelafalan dari rekaman ustadz',
+    m: ['Adab & Hijaiyah 1', 'Hijaiyah 2', 'Hijaiyah 3', 'Harakat', 'Huruf Sambung', 'Tanda Bacaan', "Menuju Al-Qur'an", 'Tajwid Dasar'] },
+  { id: 'surat', nama: 'Surat Pendek', e: '📿', img: 'frame-surat-1.jpg', gaya: 'Gaya clay 3D · teks Arab besar + arti',
+    m: ['Al-Fatihah, An-Nas & Al-Falaq', 'Al-Ikhlas, Al-Lahab, An-Nasr & Al-Kafirun', "Al-Kautsar & Al-Ma'un", 'Quraisy & Al-Fil'] },
+  { id: 'doa', nama: 'Doa Harian', e: '🤲', img: 'frame-doa-1.jpg', gaya: 'Gaya clay 3D · 15 soal dengan pembahasan',
+    m: ['Doa Harian: doa sehari-hari anak'] },
+  { id: 'membaca', nama: 'Membaca', e: '📖', img: 'frame-membaca-3.jpg', gaya: 'Gaya clay 3D · dari huruf sampai memahami bacaan',
+    m: ['Kenal Huruf & Bunyinya', 'Huruf Besar, Kecil & Mirip', 'Suku Kata', 'Membaca Kata', 'Suku Kata Tertutup', 'Kalimat & Tanda Baca', 'Memahami Bacaan'] },
+  { id: 'menulis', nama: 'Menulis', e: '✏️', img: 'frame-menulis-2.jpg', gaya: 'Gaya game pixel · urutan goresan diperagakan',
+    m: ['Siap Menulis', 'Menulis Angka & Huruf', 'Menulis Kata & Kalimat'] },
+  { id: 'berhitung', nama: 'Berhitung', e: '🎮', img: 'frame-berhitung-1.jpg', gaya: 'Gaya game pixel · level, koin, dan bintang',
+    m: ['Angka 1–10', 'Membandingkan & Urutan', 'Angka 11–20, Bentuk & Pola', 'Tambah & Kurang sampai 20', 'Bilangan sampai 100', 'Tambah & Kurang sampai 100', 'Perkalian & Pembagian', 'Hitung Sehari-hari'] },
+  { id: 'inggris', nama: 'Bahasa Inggris', e: '🔤', img: 'frame-inggris-2.jpg', gaya: 'Gaya clay 3D · dengar & tirukan, dijelaskan dalam bahasa Indonesia',
+    m: ['Hello! (Sapaan)', 'Numbers 1–10', 'Colors', 'Animals', 'Fruits', 'My Body', 'My Family', 'At Home & School', 'Alphabet A–Z'] }
+];
+const tab = document.getElementById('tab'), panel = document.getElementById('panel');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+MATERI.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0); b.setAttribute('aria-controls', 'p-' + p.id);
+  b.innerHTML = `${p.e} ${esc(p.nama)} <small>${p.m.length}${p.segera ? '+' : ''}</small>`;
+  b.onclick = () => pilih(i);
+  tab.appendChild(b);
+  const d = document.createElement('div');
+  d.className = 'panel'; d.id = 'p-' + p.id; d.setAttribute('role', 'tabpanel'); d.hidden = i !== 0;
+  d.innerHTML = `<div><img class="cuplik" src="aset/${p.img}" alt="Cuplikan video ${esc(p.nama)}" loading="lazy"><div class="gaya">${esc(p.gaya)}</div></div>
+    <ol class="daftar">${p.m.map((x, j) => `<li><span>${j + 1}</span>${esc(x)}</li>`).join('')}${(p.segera || []).map((x, j) => `<li class="segera"><span>${p.m.length + j + 1}</span>${esc(x)}<em>Segera</em></li>`).join('')}</ol>`;
+  panel.appendChild(d);
+});
+function pilih(i) {
+  [...tab.children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  [...panel.children].forEach((d, j) => d.hidden = j !== i);
+}
+
+/* demo soal */
+const umpan = document.getElementById('umpan');
+document.querySelectorAll('#pilihan button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#pilihan button').forEach(x => x.className = '');
+  if (b.dataset.v === '6') {
+    b.className = 'benar';
+    umpan.innerHTML = '<img src="aset/hore.png" alt=""> Hebat! 4 bola ditambah 2 bola jadi 6 bola. ⭐';
+  } else {
+    b.className = 'salah';
+    umpan.innerHTML = '<img src="aset/mikir.png" alt="" onerror="this.remove()"> Hampir! Di aplikasi, sekarang muncul video pembahasan. Coba hitung semua bolanya, ya.';
+  }
+});
+
+/* animasi muncul + CTA HP */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.muncul').forEach(el => io.observe(el));
+const cta = document.getElementById('ctaHp'), hero = document.querySelector('.hero'), hrg = document.getElementById('harga');
+let lewatHero = false, diHarga = false;
+const sync = () => cta.classList.toggle('on', lewatHero && !diHarga);
+new IntersectionObserver(([e]) => { lewatHero = !e.isIntersecting; sync(); }).observe(hero);
+new IntersectionObserver(([e]) => { diHarga = e.isIntersecting; sync(); }).observe(hrg);
+</script>
+</body>
+</html>
