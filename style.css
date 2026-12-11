@@ -239,3 +239,74 @@ video::-internal-media-controls-download-button{display:none}
 @media (max-width:1000px){ .modul-lay{grid-template-columns:minmax(0,1fr)} }
 main{min-width:0;overflow-x:clip} video,img,canvas{max-width:100%}
 @media (max-width:600px){ main{padding:22px 16px 96px} .grid-modul{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))} .lanjut{padding:12px;gap:14px} }
+
+/* ---------- pojok main (game.js) ---------- */
+.jam-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(255,201,60,.14);border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;color:var(--kuning)}
+.jam-main i{font-style:normal} .jam-main.habis{background:rgba(255,255,255,.06);color:#C9D0E2}
+.jam-main .bar{flex-basis:100%;height:6px;background:rgba(255,255,255,.12)} .jam-main .bar i{background:var(--kuning)}
+.kartu-main{display:flex;gap:16px;align-items:center;margin-bottom:18px;background:linear-gradient(120deg,#FFF1C6,#fff);border:3px solid var(--kuning)}
+.kartu-main img{width:70px;height:70px;object-fit:contain;flex:none} .kartu-main b{font-family:var(--judul);font-size:22px;display:block}
+.kartu-main span{font-size:14px;font-weight:700;color:var(--tinta2)} .kartu-main .bar{margin-top:6px} .kartu-main .tombol{flex:none;font-size:15px}
+.kartu-main.habis{background:#fff;border-color:#EADFC2}
+.status-main{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--tinta);color:#fff;border-radius:24px;padding:18px 24px;margin-bottom:20px}
+.status-main img{width:90px;height:90px;object-fit:contain} .status-main small{color:var(--kuning);font-weight:800;letter-spacing:.1em;font-size:12px}
+.status-main>div>b{display:block;font-family:var(--judul);font-size:44px;line-height:1.1} .status-main span{color:#C9D0E2;font-weight:700;font-size:14px}
+.status-main h2{font-size:26px;margin:2px 0 10px} .status-main .bar{background:rgba(255,255,255,.15);height:12px;margin-bottom:6px} .status-main .bar i{background:var(--kuning)}
+.status-main.habis>div>b{font-size:18px}
+.grid-game{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
+.kartu-game{display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--w);transition:transform .12s} .kartu-game:hover{transform:translateY(-3px)}
+.gg-atas{display:flex;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--w) 22%,#fff);border-radius:14px;padding:8px 14px}
+.gg-atas img{width:84px;height:84px;object-fit:contain} .gg-atas span{font-size:46px}
+.kartu-game h3{font-size:22px;margin-top:6px} .kartu-game p{margin:0 0 8px;color:var(--tinta2);font-weight:700;font-size:14px;flex:1}
+.kartu-game.terkunci{opacity:.6} .kartu-game.terkunci:hover{transform:none}
+.catatan-ortu{margin-top:20px;background:#E8F4FD} .catatan-ortu p{margin:4px 0 0;font-weight:600;color:var(--tinta2);font-size:14px}
+.game-wadah{max-width:1100px;margin:0 auto}
+.game-atas{display:flex;align-items:center;gap:12px;margin-bottom:12px} .game-atas>b{font-family:var(--judul);font-size:24px;flex:1}
+.pil-skor,.pil-jam{font-family:var(--judul);font-weight:800;font-size:20px;background:#fff;border-radius:999px;padding:4px 16px;box-shadow:var(--bayang)}
+.pil-jam.hampir{background:var(--merah);color:#fff;animation:denyut 1s infinite} @keyframes denyut{50%{transform:scale(1.08)}}
+.pil-skor.naik{animation:pop .4s}
+.arena{position:relative;height:min(68vh,620px);background:linear-gradient(#FFFDF6,color-mix(in srgb,var(--w) 25%,#FFF6E0));border-radius:26px;box-shadow:var(--bayang);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.arena-tutup{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px;background:rgba(255,246,224,.96);animation:pop .4s}
+.arena-tutup img{width:140px;height:140px;object-fit:contain} .arena-tutup h2{font-size:32px} .arena-tutup p{max-width:440px;font-weight:700;color:var(--tinta2);margin:0 0 10px}
+.arena-tutup.ringan{background:rgba(255,246,224,.9)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,150%);background:var(--tinta);color:#fff;font-weight:800;padding:14px 22px;border-radius:18px;z-index:30;max-width:min(520px,92vw);text-align:center;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.tampil{transform:translate(-50%,0)} @media (max-width:860px){#toast{bottom:90px}}
+.kembar-info{text-align:center;font-family:var(--judul);font-size:20px;font-weight:800;padding:12px 0 0}
+.kembar{display:grid;grid-template-columns:repeat(var(--kol),minmax(0,1fr));gap:10px;padding:12px 16px;max-width:620px;margin:0 auto;height:calc(100% - 44px);align-content:center}
+.kembar button{aspect-ratio:1;max-height:120px;border-radius:18px;position:relative;perspective:600px;background:none}
+.kembar span{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;font-size:clamp(28px,6vw,50px);backface-visibility:hidden;transition:transform .35s;box-shadow:0 4px 0 rgba(31,42,68,.12)}
+.kembar .dpn{background:#fff;transform:rotateY(180deg)} .kembar .blk{background:var(--biru);color:#fff}
+.kembar button.buka .dpn{transform:rotateY(0)} .kembar button.buka .blk{transform:rotateY(-180deg)}
+.kembar button.cocok .dpn{background:#D7F4EC;outline:3px solid var(--toska)}
+.balon-misi{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:18px;box-shadow:var(--bayang);white-space:nowrap}
+.balon-misi b{font-family:var(--judul);font-size:28px;color:var(--merah);vertical-align:middle} .ulang-suara{font-size:20px;margin-left:4px}
+.balon-langit{position:absolute;inset:0}
+.balon{position:absolute;left:0;top:0;width:74px;height:90px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6) 0 10px,transparent 11px),var(--b);color:#fff;font-family:var(--judul);font-size:36px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:inset -6px -8px 0 rgba(0,0,0,.08)}
+.balon:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:34px;background:rgba(31,42,68,.35)}
+.balon.pecah{animation:pecah .3s forwards} @keyframes pecah{to{scale:1.6;opacity:0}}
+.balon.salah{animation:geleng .4s} @keyframes geleng{25%{rotate:-12deg}75%{rotate:12deg}}
+.urut-lapang{position:absolute;inset:46px 14px 14px}
+.urut-b{position:absolute;border-radius:50%;background:var(--b);color:#fff;font-family:var(--judul);font-weight:800;box-shadow:0 5px 0 rgba(31,42,68,.18);transition:transform .2s,opacity .3s}
+.urut-b.ok{transform:scale(.6);opacity:.25;pointer-events:none} .urut-b.salah{animation:geleng .4s}
+.bay{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
+.bay-asli{font-size:clamp(80px,16vh,130px);line-height:1.1;animation:pop .4s} .bay p{font-family:var(--judul);font-size:24px;font-weight:800;margin:0}
+.bay-pil{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.bay-pil button{width:clamp(90px,22vw,140px);aspect-ratio:1;background:#fff;border-radius:22px;box-shadow:0 5px 0 #EADFC2;border:3px solid transparent}
+.bay-pil span{font-size:clamp(48px,10vw,76px);filter:brightness(0) opacity(.75);transition:filter .3s}
+.bay-pil button.ok{border-color:var(--toska);background:#D7F4EC} .bay-pil button.ok span{filter:none} .bay-pil button.salah{animation:geleng .4s;border-color:var(--pink)}
+.lukis-alat{position:absolute;top:10px;left:10px;right:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border-radius:18px;padding:8px;box-shadow:var(--bayang)}
+.lukis-alat .wr{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #EADFC2} .lukis-alat .wr.pilih{box-shadow:0 0 0 3px var(--tinta)}
+.lukis-alat .st{font-size:22px;width:38px;height:38px;border-radius:10px} .lukis-alat .st.pilih{background:var(--kuning)}
+.lukis-alat .pisah{width:2px;height:26px;background:#EADFC2;margin:0 2px}
+.arena canvas.lukis{top:auto;height:calc(100% - 0px);cursor:crosshair}
+@media (max-width:860px){ .bawah a{padding:4px 6px;font-size:11px} .arena{height:calc(100vh - 210px)} }
+.pil-lv{font-family:var(--judul);font-weight:800;font-size:18px;background:var(--tinta);color:var(--kuning);border-radius:999px;padding:4px 14px}
+.gg-atas{position:relative} .gg-lv{position:absolute;left:10px;top:8px;font-style:normal;font-weight:900;font-size:12px;background:var(--tinta);color:var(--kuning);border-radius:999px;padding:2px 10px}
+.game-info{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;box-shadow:var(--bayang);white-space:nowrap;pointer-events:none;display:flex;gap:10px;align-items:center}
+.game-info b{font-family:var(--judul);font-size:22px;color:var(--merah)} .game-info button{pointer-events:auto}
+.tombol.kecil{padding:4px 12px;font-size:13px}
+.bintang-lv{font-size:40px;letter-spacing:4px;animation:pop .6s}
+.nyawa{font-size:15px;margin-left:6px;letter-spacing:1px}
+@media (max-width:600px){ .game-atas>b{font-size:17px} .pil-skor,.pil-jam{font-size:15px;padding:3px 10px} .pil-lv{font-size:14px;padding:3px 10px} .game-info,.balon-misi{font-size:13px;white-space:normal;width:max-content;max-width:92%} }
+@media (max-width:600px){ .kartu-main{flex-wrap:wrap} .kartu-main img{width:56px;height:56px} .kartu-main .tombol{width:100%} }

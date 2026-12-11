@@ -84,6 +84,7 @@ function beranda() {
   <div class="judul-hal"><div><h1>${sapa()}, ${esc(P.nama || 'Anak Pinter')}!</h1><p>Yuk lanjut belajar bareng Andi dan Intan. Ayah/Bunda dampingi, ya.</p></div>
     <div class="cincin" style="--p:${totPersen}"><b>${totPersen}%</b></div></div>
   ${kartuPasang()}
+  ${typeof kartuMain === 'function' ? kartuMain() : ''}
   <section class="lanjut">
     <a class="poster" href="#/m/${lanjutM.id}"><img src="${poster(lanjutM.id)}" alt=""><span class="putar">▶</span></a>
     <div><small>${f.mulai ? 'LANJUTKAN BELAJAR' : 'MULAI DI SINI'}</small><h3>${esc(lanjutM.judul)}</h3>
@@ -462,15 +463,19 @@ function render() {
   const [jalur, qs] = (location.hash.slice(1) || '/beranda').split('?'), q = new URLSearchParams(qs), b = jalur.split('/').filter(Boolean);
   document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('aktif', a.dataset.r === (b[0] === 'm' ? 'modul' : b[0])));
   if (b[0] !== 'm' || b[2] !== 'lt') L = null;
+  if (typeof hentikanGame === 'function') hentikanGame();
   if (b[0] === 'm' && b[2] === 'rk') { isi.innerHTML = halRangkuman(b[1], +b[3]); pasangRangkuman(b[1], +b[3]); }
   else if (b[0] === 'm' && b[2] === 'lt') { isi.innerHTML = halLatihan(b[1], +b[3]); pasangLatihan(); }
   else if (b[0] === 'm') isi.innerHTML = halModul(b[1]);
   else if (b[0] === 'sertifikat' && b[1]) isi.innerHTML = halSertifikatSatu(decodeURIComponent(b[1]));
   else if (b[0] === 'sertifikat') isi.innerHTML = halSertifikat();
+  else if (b[0] === 'main' && b[1]) isi.innerHTML = halGame(b[1]);
+  else if (b[0] === 'main') isi.innerHTML = halMain();
   else isi.innerHTML = ({ modul: () => daftarModul(q), rapor, panduan, profil }[b[0]] || beranda)();
-  document.body.classList.toggle("polos", b[0] === "m" && !b[2]);
+  document.body.classList.toggle("polos", (b[0] === "m" && !b[2]) || (b[0] === "main" && !!b[1]));
   $("#kanan").innerHTML = K.length ? panelKanan() : "";
   kartuAnak();
+  if (typeof jamMain === 'function') jamMain();
 }
 addEventListener('hashchange', () => { scrollTo(0, 0); render(); });
 fetch('data/katalog.json').then(r => r.json()).then(k => {
