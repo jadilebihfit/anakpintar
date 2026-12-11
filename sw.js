@@ -1,5 +1,5 @@
 // Service worker: simpan kerangka aplikasi supaya cepat & bisa dibuka tanpa sinyal. Video tidak di-cache (besar).
-const VERSI = 'ap-v11', KERANGKA = ['./', 'index.html', 'style.css', 'app.js', 'game.js', 'data/katalog.json', 'manifest.webmanifest', 'ikon/ikon-192.png', 'ikon/favicon.ico'];
+const VERSI = 'ap-v12', KERANGKA = ['./', 'index.html', 'style.css', 'app.js', 'game.js', 'data/katalog.json', 'manifest.webmanifest', 'ikon/ikon-192.png', 'ikon/favicon.ico'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(KERANGKA))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSI).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
