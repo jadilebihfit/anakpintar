@@ -310,3 +310,5 @@ main{min-width:0;overflow-x:clip} video,img,canvas{max-width:100%}
 .nyawa{font-size:15px;margin-left:6px;letter-spacing:1px}
 @media (max-width:600px){ .game-atas>b{font-size:17px} .pil-skor,.pil-jam{font-size:15px;padding:3px 10px} .pil-lv{font-size:14px;padding:3px 10px} .game-info,.balon-misi{font-size:13px;white-space:normal;width:max-content;max-width:92%} }
 @media (max-width:600px){ .kartu-main{flex-wrap:wrap} .kartu-main img{width:56px;height:56px} .kartu-main .tombol{width:100%} }
+.vid-tut{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000} .vid-tut video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.lanjut .tombol{max-width:100%;white-space:normal;text-align:center}

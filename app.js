@@ -86,11 +86,11 @@ function beranda() {
   ${kartuPasang()}
   ${typeof kartuMain === 'function' ? kartuMain() : ''}
   <section class="lanjut">
-    <a class="poster" href="#/m/${lanjutM.id}"><img src="${poster(lanjutM.id)}" alt=""><span class="putar">▶</span></a>
-    <div><small>${f.mulai ? 'LANJUTKAN BELAJAR' : 'MULAI DI SINI'}</small><h3>${esc(lanjutM.judul)}</h3>
-      <span class="lencana">${BAGIAN[lanjutM.bagian][0]} ${esc(lanjutM.bagian)} · Level ${esc(lanjutM.level)} · ${menit(lanjutM.durasi)}</span>
-      <ol class="alur-mini"><li>Tonton video</li><li>Rangkuman bersama Ayah/Bunda</li><li>Kerjakan soal</li><li>Lihat pembahasan</li><li>Dapat nilai & medali</li></ol>
-      <a class="tombol" href="#/m/${lanjutM.id}">▶ Buka modul</a></div>
+    <div class="vid-tut"><video controls playsinline preload="none" poster="data/tutorial.jpg" src="data/tutorial.mp4"></video></div>
+    <div><small>VIDEO TUTORIAL · TONTON DULU, YA</small><h3>Cara pakai Anak Pinter</h3>
+      <span class="lencana">🎬 Bareng Andi & Intan · 3:56</span>
+      <ol class="alur-mini"><li>Tonton video</li><li>Rangkuman bersama Ayah/Bunda</li><li>Kerjakan soal</li><li>Lihat pembahasan</li><li>Dapat nilai & medali</li><li>Main 10 menit, belajar 30 menit, main lagi</li></ol>
+      <a class="tombol" href="#/m/${lanjutM.id}">▶ ${f.mulai ? 'Lanjut belajar' : 'Mulai belajar'}: ${esc(lanjutM.judul)}</a></div>
   </section>
   <div class="stat">
     <div class="kartu"><img class="ik-img" src="${ilus('piala')}" alt=""><div><b>${g.t} ⭐</b><span>${esc(g.nama)}${g.nx ? ` · ${g.nx[0] - g.t} lagi jadi ${esc(g.nx[1])}` : ''}</span></div></div>
