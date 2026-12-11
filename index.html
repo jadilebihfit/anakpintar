@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anak Pinter · Ngaji & Calistung</title>
+<meta name="description" content="Belajar Ngaji & Calistung bareng Andi dan Intan. Video, rangkuman untuk orang tua, dan latihan anak.">
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" href="ikon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anak Pinter">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="samping" id="samping">
+  <a class="merek" href="#/beranda"><img src="ikon/ikon-192.png" alt=""><span>Anak Pinter</span></a>
+  <nav>
+    <div class="grup">BELAJAR</div>
+    <a href="#/beranda" data-r="beranda"><i>🏠</i>Beranda</a>
+    <a href="#/modul" data-r="modul"><i>▶</i>Semua Modul</a>
+    <div class="grup">NILAI</div>
+    <a href="#/rapor" data-r="rapor"><i>⭐</i>Rapor Nilai</a>
+    <a href="#/sertifikat" data-r="sertifikat"><i>🎓</i>Sertifikat</a>
+    <div class="grup">ORANG TUA</div>
+    <a href="#/panduan" data-r="panduan"><i>📖</i>Panduan Ayah/Bunda</a>
+    <a href="#/profil" data-r="profil"><i>👤</i>Profil Anak</a>
+  </nav>
+  <div class="kartu-anak" id="kartuAnak"></div>
+</aside>
+<nav class="bawah" id="navBawah">
+  <a href="#/beranda" data-r="beranda"><i>🏠</i>Beranda</a>
+  <a href="#/modul" data-r="modul"><i>▶</i>Modul</a>
+  <a href="#/rapor" data-r="rapor"><i>⭐</i>Rapor</a>
+  <a href="#/sertifikat" data-r="sertifikat"><i>🎓</i>Sertifikat</a>
+  <a href="#/panduan" data-r="panduan"><i>📖</i>Panduan</a>
+</nav>
+<canvas id="partikel" aria-hidden="true"></canvas>
+<main id="isi"></main>
+<aside class="kanan" id="kanan"></aside>
+<div class="modal" id="modal" hidden><div class="modal-kotak" id="modalKotak"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

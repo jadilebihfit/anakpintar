@@ -1,0 +1,59 @@
+{
+ "name": "Anak Pinter · Ngaji & Calistung",
+ "short_name": "Anak Pinter",
+ "description": "Belajar Ngaji & Calistung bareng Andi dan Intan.",
+ "lang": "id",
+ "start_url": "./#/beranda",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFF6E0",
+ "theme_color": "#1F2A44",
+ "icons": [
+  {
+   "src": "ikon/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikon/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "ikon/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "orientation": "any",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "screenshots": [
+  {
+   "src": "data/layar-hp.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Beranda Anak Pinter"
+  },
+  {
+   "src": "data/layar-pc.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Belajar di Anak Pinter"
+  }
+ ]
+}
