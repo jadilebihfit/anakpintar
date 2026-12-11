@@ -6,7 +6,7 @@
    level berikutnya terkunci sampai level sebelumnya selesai. */
 const $ = s => document.querySelector(s), isi = $('#isi');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const BAGIAN = { Berhitung: ['🔢', '#FFC93C', 'hitung'], Menulis: ['✏️', '#6EC1EE', 'tulis'], Membaca: ['📚', '#FF8FAB', 'baca'], Ngaji: ['📗', '#2BB39A', 'ngaji'], Doa: ['🤲', '#A98BEA', 'doa'], Surat: ['📖', '#F2A65A', 'ngaji'] };
+const BAGIAN = { Berhitung: ['🔢', '#FFC93C', 'hitung'], Menulis: ['✏️', '#6EC1EE', 'tulis'], Membaca: ['📚', '#FF8FAB', 'baca'], Ngaji: ['📗', '#2BB39A', 'ngaji'], Doa: ['🤲', '#A98BEA', 'doa'], Surat: ['📖', '#F2A65A', 'ngaji'], Inggris: ['🔤', '#7A5BD6', 'baca'] };
 const BENDA = { bola: '⚽', bintang: '⭐', balon: '🎈', pensil: '✏️', apel: '🍎', ikan: '🐟', bunga: '🌸', permen: '🍬', kotak: '📦', buku: '📕', kucing: '🐱', rumah: '🏠', susu: '🥛', kue: '🍪', matahari: '☀️' };
 const WARNA = { merah: '#F26B5B', biru: '#6EC1EE', kuning: '#FFC93C', hijau: '#2BB39A', pink: '#FF8FAB', ungu: '#A98BEA', oranye: '#F2A65A' };
 const NILAI_ORTU = [['Belum bisa', 0, '😅'], ['Dengan bantuan', 1, '🙂'], ['Bisa sendiri', 2, '🤩']];
@@ -286,6 +286,7 @@ function gambar(g) {
     case 'jam': { const a = (g.menit / 60) * 360, j = ((g.jam % 12) + g.menit / 60) * 30;
       return `<svg width="170" height="170" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1F2A44" stroke-width="4"/>${Array.from({ length: 12 }, (_, k) => { const r = (k + 1) * 30 * Math.PI / 180; return `<text x="${50 + 36 * Math.sin(r)}" y="${54 - 36 * Math.cos(r)}" font-size="9" font-weight="800" text-anchor="middle" fill="#1F2A44">${k + 1}</text>`; }).join('')}
         <line x1="50" y1="50" x2="${50 + 22 * Math.sin(j * Math.PI / 180)}" y2="${50 - 22 * Math.cos(j * Math.PI / 180)}" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="${50 + 32 * Math.sin(a * Math.PI / 180)}" y2="${50 - 32 * Math.cos(a * Math.PI / 180)}" stroke="#F26B5B" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3"/></svg>`; }
+    case 'inggris': { const n = Math.max(1, Math.min(10, g.n | 0 || 1)); return g.warna ? `<div style="width:150px;height:110px;border-radius:50%;background:${esc(g.warna)};box-shadow:0 8px 18px rgba(80,50,70,.25)"></div>` : `<div class="g-emoji" style="max-width:420px">${esc(g.emoji || '').repeat(n)}</div>`; }
     case 'uang': return g.nominal.map(n => `<div class="g-uang">Rp${n.toLocaleString('id-ID')}</div>`).join('');
     default: return `<div class="g-teks" style="font-size:40px">${esc(g.teks || g.judul || '')}</div>`;
   }
@@ -324,7 +325,7 @@ function profil() {
 
 
 /* ---------------- sertifikat ---------------- */
-const NAMA_SERT = { Berhitung: "Berhitung", Menulis: "Menulis", Membaca: "Membaca", Ngaji: "Ngaji Dasar", Doa: "Doa Harian", Surat: "Surat Pendek" };
+const NAMA_SERT = { Berhitung: "Berhitung", Menulis: "Menulis", Membaca: "Membaca", Ngaji: "Ngaji Dasar", Doa: "Doa Harian", Surat: "Surat Pendek", Inggris: "Bahasa Inggris" };
 function daftarSert() {
   const bag = Object.keys(BAGIAN).filter(b => K.some(m => m.bagian === b));
   const item = ms => { const f = ms.map(infoModul), sel = f.filter(x => x.selesai).length; return { sel, total: ms.length, selesai: sel === ms.length, skor: Math.round(f.reduce((a, x) => a + x.skor, 0) / ms.length) }; };
