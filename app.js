@@ -130,9 +130,9 @@ function halModul(id) {
     ${adaBab ? `<div class="babbar" id="babbar">${m.subtopik.map((s, i) => `<button data-t="${s.mulai}" title="${esc(s.judul)}">${i + 1}. ${esc(s.judul)}</button>`).join('')}</div>` : ''}
     <h1 style="font-size:32px;margin:16px 0 4px">${esc(m.judul)}</h1>
     <span class="lencana">${BAGIAN[m.bagian][0]} ${esc(m.bagian)} · video ${menit(m.durasi)}</span>
-    ${f.tonton ? '' : `<div class="info-tonton"><img src="${ilus('tanya')}" alt=""><div><b>Langkah 1: tonton videonya sampai habis dulu, ya!</b><br>Setelah itu rangkuman bersama Ayah/Bunda terbuka.</div></div>`}
+    ${f.tonton ? '' : `<div class="info-tonton"><img src="${ilus('tanya')}" alt=""><div style="flex:1"><b>Langkah 1: tonton videonya dulu, ya!</b><br>Sudah selesai atau mau lanjut? Tekan tombol Lanjut.</div><button class="tombol toska" id="lewatVideo">Lanjut ⏭</button></div>`}
     <div class="langkah">${m.subtopik.map((s, i) => `<div class="kartu sub"><h3><span class="no">${i + 1}</span>${esc(s.judul)}</h3><div class="tahap">
-        ${langkahKartu(`#/m/${id}/rk/${i}`, '👨‍👩‍👧', 'Rangkuman bersama orang tua', `Dibacakan + ${s.rangkuman?.latihan?.length || 0} latihan dibimbing`, f.rk[i], !f.tonton, 'Tonton video modul sampai habis dulu, ya.')}
+        ${langkahKartu(`#/m/${id}/rk/${i}`, '👨‍👩‍👧', 'Rangkuman bersama orang tua', `Dibacakan + ${s.rangkuman?.latihan?.length || 0} latihan dibimbing`, f.rk[i], !f.tonton, 'Tonton video modul dulu, atau tekan tombol Lanjut di bawah video.')}
         ${langkahKartu(`#/m/${id}/lt/${i}`, '🧒', 'Soal anak + pembahasan', `${s.soal.length} soal bergambar`, f.lt[i], f.rk[i] == null, 'Selesaikan rangkuman bersama Ayah/Bunda dulu, ya.')}
       </div></div>`).join('')}</div>
     ${f.selesai && !nx ? `<div class="kartu selesai-modul"><img src="${ilus('piala')}" alt=""><div><h3>Semua level ${esc(m.bagian)} selesai! ${md[0]}</h3><p>Sertifikatmu sudah siap.</p></div><a class="tombol" href="#/sertifikat/${encodeURIComponent(m.bagian)}">🎓 Ambil sertifikat</a></div>` : ''}
@@ -162,6 +162,8 @@ function pasangVideo(m) {
   v.addEventListener('seeking', () => { akhir = v.currentTime; });
   v.addEventListener('ended', () => { d.posisi = 0; simpan(); });
   $('#babbar')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { v.currentTime = +b.dataset.t; v.play(); } });
+  // Tombol Lanjut (permintaan user): video boleh dilewati; yang tidak bisa dilewati = soal & nilai rangkuman.
+  $('#lewatVideo')?.addEventListener('click', () => { v.pause(); d.tonton = true; d.posisi = v.currentTime || 0; simpan(); location.hash = `#/m/${m.id}/rk/0`; });
 }
 
 /* ---------------- rangkuman (orang tua) ---------------- */
@@ -223,14 +225,14 @@ function pasangLatihan() {
   });
 }
 function halBahas(m, s) {
-  const semua = s.soal.every((_, k) => L.tonton[k]);
+  const semua = true;   // video pembahasan boleh dilewati (tombol Lanjut selalu aktif)
   return `<div class="lt"><div class="jejak"><a class="kembali" href="#/m/${m.id}">‹ ${esc(m.judul)}</a><span>Langkah 4: Pembahasan</span></div>
     <div class="ortu-head" style="background:var(--toska)"><img src="${ilus('baca')}" alt=""><div><small style="color:#fff">PEMBAHASAN SOAL</small><h1>Yuk lihat pembahasannya!</h1><p style="color:#E9FBF6">Tonton video pembahasan setiap soal, lalu lihat nilai dan medalimu.</p></div></div>
     <div class="bahas-list">${s.soal.map((q, k) => { const ok = L.jawab[k] === q.benar;
       return `<div class="kartu bahas ${L.tonton[k] ? 'sudah' : ''}"><div class="bahas-kepala"><span class="tanda ${ok ? 'ok' : 'x'}">${ok ? '✓' : '✗'}</span><div><b>Soal ${k + 1}: ${esc(q.tanya)}</b>
         <div class="kosong" style="font-size:14px">Jawabanmu: <b style="color:${ok ? 'var(--toska-tua)' : 'var(--merah)'}">${esc(q.pilihan[L.jawab[k]])}</b>${ok ? '' : ` · Jawaban benar: <b style="color:var(--toska-tua)">${esc(q.pilihan[q.benar])}</b>`}</div></div>
         <button class="tombol ${L.tonton[k] ? 'garis' : 'toska'}" data-bahas="${k}">${L.tonton[k] ? '↻ Putar lagi' : '▶ Tonton'}</button></div><div class="bahas-vid" id="bv${k}"></div></div>`; }).join('')}</div>
-    <div class="bawah-aksi" style="justify-content:flex-end"><button class="tombol" id="keNilai" ${semua ? '' : 'disabled'}>🏆 Lihat nilai & medali</button></div>
+    <div class="bawah-aksi" style="justify-content:flex-end"><button class="tombol" id="keNilai" ${semua ? '' : 'disabled'}>Lanjut: lihat nilai & medali ⏭</button></div>
     ${semua ? '' : '<p class="kosong" style="text-align:right;font-size:13px">Tonton semua video pembahasan dulu, ya.</p>'}</div>`;
 }
 function pasangBahas() {
