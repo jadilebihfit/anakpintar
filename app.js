@@ -130,7 +130,7 @@ function halModul(id) {
     ${adaBab ? `<div class="babbar" id="babbar">${m.subtopik.map((s, i) => `<button data-t="${s.mulai}" title="${esc(s.judul)}">${i + 1}. ${esc(s.judul)}</button>`).join('')}</div>` : ''}
     <h1 style="font-size:32px;margin:16px 0 4px">${esc(m.judul)}</h1>
     <span class="lencana">${BAGIAN[m.bagian][0]} ${esc(m.bagian)} · video ${menit(m.durasi)}</span>
-    ${f.tonton ? '' : `<div class="info-tonton"><img src="${ilus('tanya')}" alt=""><div style="flex:1"><b>Langkah 1: tonton videonya dulu, ya!</b><br>Sudah selesai atau mau lanjut? Tekan tombol Lanjut.</div><button class="tombol toska" id="lewatVideo">Lanjut ⏭</button></div>`}
+    ${f.tonton ? `<div class="bawah-aksi" style="justify-content:flex-end;margin-top:14px"><a class="tombol toska" href="#/m/${id}/rk/${Math.max(0, f.rk.findIndex(x => x == null))}">Lanjut ⏭</a></div>` : `<div class="info-tonton"><img src="${ilus('tanya')}" alt=""><div style="flex:1"><b>Langkah 1: tonton videonya dulu, ya!</b><br>Sudah selesai atau mau lanjut? Tekan tombol Lanjut.</div><button class="tombol toska" id="lewatVideo">Lanjut ⏭</button></div>`}
     <div class="langkah">${m.subtopik.map((s, i) => `<div class="kartu sub"><h3><span class="no">${i + 1}</span>${esc(s.judul)}</h3><div class="tahap">
         ${langkahKartu(`#/m/${id}/rk/${i}`, '👨‍👩‍👧', 'Rangkuman bersama orang tua', `Dibacakan + ${s.rangkuman?.latihan?.length || 0} latihan dibimbing`, f.rk[i], !f.tonton, 'Tonton video modul dulu, atau tekan tombol Lanjut di bawah video.')}
         ${langkahKartu(`#/m/${id}/lt/${i}`, '🧒', 'Soal anak + pembahasan', `${s.soal.length} soal bergambar`, f.lt[i], f.rk[i] == null, 'Selesaikan rangkuman bersama Ayah/Bunda dulu, ya.')}
