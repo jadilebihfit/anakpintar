@@ -176,6 +176,21 @@ section{padding:88px 0}
 .kertas .pensil{position:absolute;right:2%;bottom:-6px;z-index:3;background:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:var(--bayang)}
 .jenis-lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .jenis-lk span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.lk .wadah.galeri-lk{display:block;margin-top:56px}
+.galeri-lk h3{font-size:22px;margin-bottom:6px}
+.galeri-lk p{margin:0 0 18px;color:var(--tinta2);font-weight:700;font-size:15px}
+.rak{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.rak button{font:inherit;border:0;background:#fff;border-radius:14px;padding:8px 8px 10px;cursor:zoom-in;box-shadow:var(--bayang);text-align:left;transition:transform .2s}
+.rak button:hover{transform:translateY(-4px)}
+.rak img{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #eee}
+.rak b{display:block;font-size:13px;font-weight:900;margin-top:8px;color:var(--tinta)}
+.rak small{display:block;font-size:12px;font-weight:700;color:var(--abu);line-height:1.3}
+@media(max-width:980px){.rak{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}.rak button{flex:0 0 42%;scroll-snap-align:start}}
+@media(max-width:520px){.rak button{flex-basis:62%}}
+dialog.zoom{border:0;padding:0;background:transparent;max-width:min(94vw,760px);max-height:94vh}
+dialog.zoom::backdrop{background:rgba(31,42,68,.75)}
+dialog.zoom img{width:100%;height:auto;border-radius:8px;display:block}
+dialog.zoom button{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--tinta);color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:860px){.lk .wadah{grid-template-columns:1fr;gap:40px}.kertas{height:min(96vw,520px)}}
 
 /* hadiah */
@@ -422,6 +437,20 @@ footer b{color:#fff}
       <div class="pensil">🖨️ Cetak A4 di rumah</div>
     </div>
   </div>
+  <div class="wadah galeri-lk">
+    <h3>Intip lembar kerjanya</h3>
+    <p>Satu contoh dari setiap pelajaran. Ketuk untuk memperbesar.</p>
+    <div class="rak" id="rakLk">
+      <button type="button" data-src="aset/lk-berhitung-2.jpg"><img src="aset/lk-berhitung-2.jpg" alt="Lembar kerja Berhitung: Banyak atau sedikit?" loading="lazy"><b>🔢 Berhitung</b><small>Banyak atau sedikit?</small></button>
+      <button type="button" data-src="aset/lk-menulis-1.jpg"><img src="aset/lk-menulis-1.jpg" alt="Lembar kerja Menulis: Aku siap menulis" loading="lazy"><b>✏️ Menulis</b><small>Aku siap menulis</small></button>
+      <button type="button" data-src="aset/lk-membaca-3.jpg"><img src="aset/lk-membaca-3.jpg" alt="Lembar kerja Membaca: Suku kata: bola & buku" loading="lazy"><b>📖 Membaca</b><small>Suku kata: bola & buku</small></button>
+      <button type="button" data-src="aset/lk-ngaji-1.jpg"><img src="aset/lk-ngaji-1.jpg" alt="Lembar kerja Ngaji: Adab & ta’awudz" loading="lazy"><b>🕌 Ngaji</b><small>Adab & ta’awudz</small></button>
+      <button type="button" data-src="aset/lk-doa-1.jpg"><img src="aset/lk-doa-1.jpg" alt="Lembar kerja Doa Harian: Doa tidur & makan" loading="lazy"><b>🤲 Doa Harian</b><small>Doa tidur & makan</small></button>
+      <button type="button" data-src="aset/lk-surat-1.jpg"><img src="aset/lk-surat-1.jpg" alt="Lembar kerja Surat Pendek: Aku kenal Al-Fatihah" loading="lazy"><b>📿 Surat Pendek</b><small>Aku kenal Al-Fatihah</small></button>
+      <button type="button" data-src="aset/lk-inggris-3.jpg"><img src="aset/lk-inggris-3.jpg" alt="Lembar kerja Bahasa Inggris: Colors (warna)" loading="lazy"><b>🔤 Bahasa Inggris</b><small>Colors (warna)</small></button>
+    </div>
+  </div>
+  <dialog class="zoom" id="zoomLk"><button type="button" aria-label="Tutup">×</button><img alt=""></dialog>
 </section>
 
 <!-- HADIAH -->
@@ -610,6 +639,11 @@ let lewatHero = false, diHarga = false;
 const sync = () => cta.classList.toggle('on', lewatHero && !diHarga);
 new IntersectionObserver(([e]) => { lewatHero = !e.isIntersecting; sync(); }).observe(hero);
 new IntersectionObserver(([e]) => { diHarga = e.isIntersecting; sync(); }).observe(hrg);
+</script>
+<script>
+(()=>{const d=document.getElementById("zoomLk"),im=d.querySelector("img");
+document.getElementById("rakLk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;im.src=b.dataset.src;im.alt=b.querySelector("img").alt;d.showModal()});
+d.addEventListener("click",e=>{if(e.target===d||e.target.tagName==="BUTTON")d.close()})})();
 </script>
 </body>
 </html>
