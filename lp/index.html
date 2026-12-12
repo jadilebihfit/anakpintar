@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anak Pinter — Ngaji & Calistung di Rumah bareng Andi & Intan</title>
 <meta name="claude:search" content="Landing page jualan aplikasi belajar anak Anak Pinter: ngaji, calistung, dan bahasa Inggris bareng Andi dan Intan. Pengunjung melihat isi materi, cara belajar, contoh soal interaktif, harga sekali bayar, dan tanya jawab. Tampilan ceria krem, toska, dan kuning dengan potongan video modul.">
-<meta name="description" content="40 modul video belajar Ngaji, Doa, Surat Pendek, Membaca, Menulis, Berhitung & Bahasa Inggris untuk anak TK–SD awal. Ada soal bergambar, video pembahasan, panduan Ayah/Bunda, medali & sertifikat.">
+<meta name="description" content="40 modul video belajar Ngaji, Doa, Surat Pendek, Membaca, Menulis, Berhitung & Bahasa Inggris untuk anak TK–SD awal. Ada soal bergambar, video pembahasan, lembar kerja cetak, panduan Ayah/Bunda, medali & sertifikat.">
 <meta property="og:title" content="Anak Pinter — Ngaji & Calistung bareng Andi & Intan">
-<meta property="og:description" content="40 modul video + 273 soal bergambar + video pembahasan tiap soal. Belajar seru di rumah, Ayah/Bunda ikut membimbing.">
+<meta property="og:description" content="40 modul video + 273 soal bergambar + video pembahasan tiap soal + lembar kerja cetak. Belajar seru di rumah, Ayah/Bunda ikut membimbing.">
 <meta property="og:image" content="aset/frame-ngaji-1.jpg">
 <meta name="theme-color" content="#FFF6E0">
 <link rel="icon" href="aset/favicon.ico">
@@ -165,6 +165,19 @@ section{padding:88px 0}
 .nilai-ortu span.on{background:var(--toska);color:#fff}
 @media(max-width:860px){.ortu .wadah{grid-template-columns:1fr}}
 
+/* lembar kerja */
+.lk{background:var(--krem2);overflow:hidden}
+.lk .wadah{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.kertas{position:relative;height:520px}
+.kertas img{position:absolute;width:62%;border-radius:6px;box-shadow:0 18px 40px rgba(31,42,68,.18);border:1px solid #eee;background:#fff}
+.kertas img:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+.kertas img:nth-child(2){right:0;top:40px;transform:rotate(6deg)}
+.kertas img:nth-child(3){left:19%;top:0;z-index:2}
+.kertas .pensil{position:absolute;right:2%;bottom:-6px;z-index:3;background:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:var(--bayang)}
+.jenis-lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.jenis-lk span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+@media(max-width:860px){.lk .wadah{grid-template-columns:1fr;gap:40px}.kertas{height:min(96vw,520px)}}
+
 /* hadiah */
 .hadiah .wadah{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .sertifikat{border-radius:16px;box-shadow:0 20px 50px rgba(31,42,68,.2);transform:rotate(-2deg);border:8px solid #fff}
@@ -255,6 +268,7 @@ footer b{color:#fff}
         <div><b>273</b><span>soal bergambar</span></div>
         <div><b>273</b><span>video pembahasan</span></div>
         <div><b>2,5 jam+</b><span>video materi</span></div>
+        <div><b class="n-lk">93</b><span>lembar kerja cetak</span></div>
       </div>
     </div>
     <div class="layar">
@@ -386,6 +400,30 @@ footer b{color:#fff}
   </div>
 </section>
 
+<!-- LEMBAR KERJA -->
+<section class="lk" id="lembar-kerja">
+  <div class="wadah">
+    <div>
+      <span class="label">Bonus: lembar kerja cetak</span>
+      <h2 class="judul-sek">Habis nonton, lanjut latihan di atas kertas</h2>
+      <p class="sub-sek">Setiap modul punya <b>2–3 lembar kerja</b> berformat PDF A4 yang tinggal dicetak. Isinya mengikuti materi di video, jadi anak mengulang hal yang sama dengan pensil dan krayon, jauh dari layar.</p>
+      <ul class="ceklis">
+        <li><span><b class="n-lk">93</b> lembar kerja untuk semua modul, dari Berhitung sampai Bahasa Inggris</span></li>
+        <li>Soalnya bukan salinan dari aplikasi, jadi benar-benar latihan tambahan</li>
+        <li>Ada petunjuk singkat untuk Ayah/Bunda di setiap lembar</li>
+        <li>Kunci jawaban di halaman terakhir, tinggal dicocokkan</li>
+      </ul>
+      <div class="jenis-lk"><span>✏️ Tebalkan huruf &amp; angka</span><span>🔢 Hitung &amp; tulis</span><span>⭕ Lingkari</span><span>〰️ Tarik garis</span><span>🖍️ Mewarnai</span><span>✅ Benar atau salah</span></div>
+    </div>
+    <div class="kertas muncul">
+      <img src="aset/lk-menulis-1.jpg" alt="Contoh lembar kerja Menulis: latihan memegang pensil dan menebalkan garis" loading="lazy">
+      <img src="aset/lk-ngaji-1.jpg" alt="Contoh lembar kerja Ngaji: adab mengaji dan menebalkan ta&#39;awudz" loading="lazy">
+      <img src="aset/lk-berhitung-2.jpg" alt="Contoh lembar kerja Berhitung: banyak atau sedikit" loading="lazy">
+      <div class="pensil">🖨️ Cetak A4 di rumah</div>
+    </div>
+  </div>
+</section>
+
 <!-- HADIAH -->
 <section class="hadiah">
   <div class="wadah">
@@ -437,6 +475,7 @@ footer b{color:#fff}
         <li>Lebih dari 2,5 jam video materi bersama Andi &amp; Intan</li>
         <li>273 soal bergambar + 273 video pembahasan</li>
         <li>Rangkuman &amp; panduan latihan untuk Ayah/Bunda</li>
+        <li><span><b class="n-lk">93</b> lembar kerja PDF siap cetak + kunci jawaban</span></li>
         <li>Medali tiap level &amp; sertifikat tiap pelajaran</li>
       </ul>
       <a class="tombol js-cta" id="tombolBeli" href="#">Mulai Belajar</a>
@@ -458,6 +497,7 @@ footer b{color:#fff}
       <details><summary>Anak saya belum bisa membaca, bisa ikut?</summary><p>Bisa. Materi disampaikan lewat video bersuara, dan soalnya memakai gambar serta pilihan jawaban yang besar. Ayah/Bunda juga bisa membacakan soalnya.</p></details>
       <details><summary>Bagaimana dengan bacaan Arabnya?</summary><p>Bunyi huruf hijaiyah memakai potongan rekaman ustadz, dan bacaan surat pendek memakai rekaman murottal, bukan suara buatan. Tulisan Arab ditampilkan besar dan jelas di layar.</p></details>
       <details><summary>Ada pelajaran bahasa Inggrisnya?</summary><p>Ada, 9 modul: sapaan, angka 1–10, warna, hewan, buah, anggota tubuh, keluarga, benda di rumah &amp; sekolah, sampai alfabet A–Z. Andi &amp; Intan menjelaskan dalam bahasa Indonesia, lalu anak diajak mendengar dan menirukan kata bahasa Inggrisnya.</p></details>
+      <details><summary>Ada latihan yang bisa dicetak?</summary><p>Ada. Setiap modul dilengkapi 2–3 lembar kerja PDF ukuran A4: menebalkan huruf dan angka, menghitung, melingkari, menarik garis, mewarnai, dan lainnya. Kunci jawabannya ada di halaman terakhir. Cocok untuk latihan tanpa layar setelah anak menonton video.</p></details>
       <details><summary>Harus berurutan atau boleh loncat?</summary><p>Antar pelajaran bebas, misalnya hari ini Berhitung lalu besok Ngaji. Di dalam satu pelajaran, level berikutnya baru terbuka setelah level sebelumnya selesai supaya dasarnya kuat.</p></details>
       <details><summary>Progres anak tersimpan di mana?</summary><p>Di perangkat dan browser yang dipakai belajar. Sebaiknya anak belajar di HP atau tablet yang sama supaya nilai dan medalinya tidak hilang.</p></details>
       <details><summary>Berapa lama sekali belajar?</summary><p>Satu video materi rata-rata 3–7 menit. Ditambah rangkuman dan soal, satu sesi sekitar 15 menit, pas untuk rentang fokus anak.</p></details>
