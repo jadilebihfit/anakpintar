@@ -92,6 +92,7 @@ function beranda() {
       <ol class="alur-mini"><li>Tonton video</li><li>Rangkuman bersama Ayah/Bunda</li><li>Kerjakan soal</li><li>Lihat pembahasan</li><li>Dapat nilai & medali</li><li>Main 10 menit, belajar 30 menit, main lagi</li></ol>
       <a class="tombol" href="#/m/${lanjutM.id}">▶ ${f.mulai ? 'Lanjut belajar' : 'Mulai belajar'}: ${esc(lanjutM.judul)}</a></div>
   </section>
+  <a class="kartu lk-beranda" href="#/lembar"><span class="lk-ik">🖨️</span><div style="flex:1"><b>Lembar Kerja Cetak</b><small>${LKK ? LKK.modul.reduce((a, m) => a + m.lembar.length, 0) + ' lembar latihan dari ' + LKK.modul.length + ' modul' : 'Lembar latihan tiap modul'} + kunci jawaban. Lihat dulu, lalu unduh &amp; print.</small></div><span class="tombol">Buka →</span></a>
   <div class="stat">
     <div class="kartu"><img class="ik-img" src="${ilus('piala')}" alt=""><div><b>${g.t} ⭐</b><span>${esc(g.nama)}${g.nx ? ` · ${g.nx[0] - g.t} lagi jadi ${esc(g.nx[1])}` : ''}</span></div></div>
     <div class="kartu"><img class="ik-img" src="${ilus('hore')}" alt=""><div><b>${sel}/${K.length}</b><span>modul selesai</span></div></div>
@@ -458,6 +459,45 @@ window.pasangApp = async () => {
     <p style="font-weight:800">Ikon ⭐ Anak Pinter akan muncul di layar utama.</p><button class="tombol toska" data-tutup>Mengerti</button></div>`);
 };
 
+/* ---------------- lembar kerja cetak ---------------- */
+let LKK = null;
+const GAB_NAMA = { Surat: 'Surat Pendek' };
+async function tokenLK(q) { const r = await fetch(SERVER + 'api/lk?' + q); const j = await r.json(); if (!j.dasar) throw new Error(j.error || 'gagal'); return SERVER ? new URL(j.dasar, SERVER).href : j.dasar; }
+function halLembar(q) {
+  if (!LKK) return '<div class="kosong">Memuat lembar kerja…</div>';
+  const bag = ['Semua', ...Object.keys(BAGIAN).filter(x => LKK.modul.some(m => m.bagian === x))], b = bag.includes(q.get('b')) ? q.get('b') : 'Semua';
+  const ms = LKK.modul.filter(m => b === 'Semua' || m.bagian === b), gab = LKK.gabungan.find(g => g.nama === (b === 'Semua' ? 'SEMUA' : GAB_NAMA[b] || b));
+  return `<div class="jejak"><a class="kembali" href="#/beranda">‹ Beranda</a></div>
+  <div class="judul-hal"><div><h1>🖨️ Lembar Kerja Cetak</h1><p>Latihan di kertas untuk tiap modul: 2–3 lembar A4 + kunci jawaban untuk Ayah/Bunda. Pilih modul, lihat dulu, lalu unduh PDF-nya.</p></div></div>
+  <div class="tab-bag">${bag.map(x => `<button class="${x === b ? 'aktif' : ''}" onclick="location.hash='#/lembar?b=${encodeURIComponent(x)}'">${x === 'Semua' ? 'Semua' : BAGIAN[x][0] + ' ' + x}</button>`).join('')}</div>
+  ${gab ? `<div class="kartu lk-gab"><div style="flex:1"><b>${b === 'Semua' ? 'Semua lembar kerja' : 'Semua lembar ' + esc(b)} dalam 1 file</b><small>${gab.hal} halaman · PDF ${(gab.kb / 1024).toFixed(1)} MB</small></div><button class="tombol toska" onclick="unduhLK(this,'gab=${encodeURIComponent(gab.file)}','${esc(gab.file)}')">⬇ Unduh semua</button></div>` : ''}
+  <div class="grid-modul">${ms.map(m => `<a class="kartu lk-k" href="#/lembar/${m.id}" style="--w:${BAGIAN[m.bagian]?.[1] || '#2BB39A'}"><img src="data/lk/${m.id}.jpg" alt="" loading="lazy"><div><small>${esc(m.bagian)} · Level ${esc(m.level)}</small><b>${esc(m.judul)}</b><span>${m.lembar.length} lembar + kunci jawaban</span></div></a>`).join('')}</div>`;
+}
+function halLembarSatu(id) {
+  const m = LKK && LKK.modul.find(x => x.id === id); if (!m) return LKK ? '<div class="kosong">Lembar kerja tidak ditemukan.</div>' : '<div class="kosong">Memuat…</div>';
+  return `<div class="jejak"><a class="kembali" href="#/lembar?b=${encodeURIComponent(m.bagian)}">‹ Lembar Kerja ${esc(m.bagian)}</a><span>Level ${esc(m.level)}</span></div>
+  <div class="lk-atas kartu"><div style="flex:1"><small>${BAGIAN[m.bagian]?.[0] || ''} ${esc(m.bagian)} · Level ${esc(m.level)}</small><h1>${esc(m.judul)}</h1>
+    <ol>${m.lembar.map(l => `<li>${esc(l)}</li>`).join('')}<li class="kunci">🔑 Kunci jawaban untuk Ayah/Bunda</li></ol></div>
+    <div class="lk-aksi"><button class="tombol toska" onclick="unduhLK(this,'id=${m.id}','Lembar Kerja Anak Pinter - ${m.id}.pdf')">⬇ Unduh PDF</button><small>${m.hal} halaman A4 · ${(m.kb / 1024).toFixed(1)} MB</small></div></div>
+  <h2 class="bag">Pratinjau</h2><div class="lk-hal" id="lkHal">${Array.from({ length: m.hal }, (_, i) => `<div class="lk-kertas"><span>Memuat halaman ${i + 1}…</span></div>`).join('')}</div>`;
+}
+async function pasangLembar(id) {
+  const m = LKK && LKK.modul.find(x => x.id === id); if (!m) return;
+  try { const dasar = await tokenLK('id=' + id);
+    document.querySelectorAll('#lkHal .lk-kertas').forEach((d, i) => { const img = new Image(); img.alt = 'Halaman ' + (i + 1); img.onload = () => { d.innerHTML = ''; d.appendChild(img); d.classList.add('ok'); };
+      img.onerror = () => d.innerHTML = '<span>Halaman gagal dimuat</span>'; img.src = dasar + 'hal/' + (i + 1); img.onclick = () => modal(`<img src="${img.src}" style="width:100%;border-radius:8px" alt=""><div style="text-align:center;margin-top:10px"><button class="tombol garis" onclick="tutupModal()">Tutup</button></div>`); });
+  } catch { $('#lkHal').innerHTML = '<div class="kosong">Pratinjau belum bisa dimuat. Cek internet, lalu coba lagi.</div>'; }
+}
+async function unduhLK(btn, q, nama) {
+  const asli = btn.innerHTML; btn.disabled = true; btn.innerHTML = '⏳ Menyiapkan…';
+  try { const r = await fetch((await tokenLK(q)) + 'pdf'); if (!r.ok) throw 0;
+    const url = URL.createObjectURL(await r.blob()), a = document.createElement('a'); a.href = url; a.download = nama; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000); btn.innerHTML = '✓ Terunduh';
+  } catch { btn.innerHTML = '⚠ Gagal, coba lagi'; }
+  setTimeout(() => { btn.innerHTML = asli; btn.disabled = false; }, 2500);
+}
+fetch('data/lembar.json').then(r => r.json()).then(j => { LKK = j; if (/^#\/(lembar|beranda)|^$|^#$/.test(location.hash)) render(); }).catch(() => {});
+
 /* ---------------- router ---------------- */
 function render() {
   const [jalur, qs] = (location.hash.slice(1) || '/beranda').split('?'), q = new URLSearchParams(qs), b = jalur.split('/').filter(Boolean);
@@ -469,6 +509,8 @@ function render() {
   else if (b[0] === 'm') isi.innerHTML = halModul(b[1]);
   else if (b[0] === 'sertifikat' && b[1]) isi.innerHTML = halSertifikatSatu(decodeURIComponent(b[1]));
   else if (b[0] === 'sertifikat') isi.innerHTML = halSertifikat();
+  else if (b[0] === 'lembar' && b[1]) { isi.innerHTML = halLembarSatu(b[1]); pasangLembar(b[1]); }
+  else if (b[0] === 'lembar') isi.innerHTML = halLembar(q);
   else if (b[0] === 'main' && b[1]) isi.innerHTML = halGame(b[1]);
   else if (b[0] === 'main') isi.innerHTML = halMain();
   else isi.innerHTML = ({ modul: () => daftarModul(q), rapor, panduan, profil }[b[0]] || beranda)();

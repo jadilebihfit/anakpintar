@@ -312,3 +312,19 @@ main{min-width:0;overflow-x:clip} video,img,canvas{max-width:100%}
 @media (max-width:600px){ .kartu-main{flex-wrap:wrap} .kartu-main img{width:56px;height:56px} .kartu-main .tombol{width:100%} }
 .vid-tut{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000} .vid-tut video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .lanjut .tombol{max-width:100%;white-space:normal;text-align:center}
+
+/* lembar kerja cetak */
+.lk-beranda{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px 20px;border:2px dashed var(--toska)}
+.lk-beranda .lk-ik{font-size:38px} .lk-beranda b{font-family:var(--judul);font-size:22px;display:block} .lk-beranda small{color:var(--tinta2);font-weight:700}
+.lk-gab{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:14px 18px} .lk-gab b{display:block} .lk-gab small{color:var(--tinta2);font-weight:700}
+.lk-k{display:flex;gap:14px;align-items:center;padding:12px;border-left:6px solid var(--w)}
+.lk-k img{width:74px;height:105px;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 2px 8px rgba(31,42,68,.18);background:#fff;flex:0 0 auto}
+.lk-k small{display:block;font-weight:800;color:var(--abu);font-size:12px} .lk-k b{display:block;font-family:var(--judul);font-size:18px;line-height:1.2} .lk-k span{font-size:13px;color:var(--tinta2);font-weight:700}
+.lk-atas{display:flex;gap:20px;align-items:center;padding:20px 24px;flex-wrap:wrap}
+.lk-atas small{font-weight:800;color:var(--abu)} .lk-atas h1{font-size:30px;margin:2px 0 6px}
+.lk-atas ol{margin:0;padding-left:22px;font-weight:700;color:var(--tinta2)} .lk-atas li.kunci{list-style:none;margin-left:-22px}
+.lk-aksi{display:flex;flex-direction:column;align-items:center;gap:6px} .lk-aksi small{color:var(--abu);font-weight:700}
+.lk-hal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.lk-kertas{aspect-ratio:210/297;background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(31,42,68,.14);display:grid;place-items:center;overflow:hidden;color:var(--abu);font-weight:700}
+.lk-kertas.ok{cursor:zoom-in} .lk-kertas img{width:100%;height:100%;display:block}
+@media (max-width:600px){ .lk-beranda .tombol{display:none} .lk-gab{flex-wrap:wrap} .lk-hal{grid-template-columns:1fr} }

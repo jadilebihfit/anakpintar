@@ -1,0 +1,557 @@
+{
+ "modul": [
+  {
+   "id": "ngaji-1",
+   "bagian": "Ngaji",
+   "level": "5-1",
+   "judul": "Adab & Hijaiyah 1",
+   "lembar": [
+    "Siap Mengaji, Yuk!",
+    "Alif, Ba, Ta, Tsa",
+    "Cari Titik Jim, Ha, Kho"
+   ],
+   "hal": 4,
+   "kb": 2000
+  },
+  {
+   "id": "ngaji-2",
+   "bagian": "Ngaji",
+   "level": "5-2",
+   "judul": "Hijaiyah 2",
+   "lembar": [
+    "Dal, Dzal, Ro, Zai",
+    "Ayo Hitung Titiknya!",
+    "Tiang dan Titik"
+   ],
+   "hal": 4,
+   "kb": 1877
+  },
+  {
+   "id": "ngaji-3",
+   "bagian": "Ngaji",
+   "level": "5-3",
+   "judul": "Hijaiyah 3",
+   "lembar": [
+    "Kenalan dengan Fa, Qof, Kaf, Lam",
+    "Petualangan Mim sampai Lam Alif"
+   ],
+   "hal": 3,
+   "kb": 1830
+  },
+  {
+   "id": "ngaji-4",
+   "bagian": "Ngaji",
+   "level": "5-4",
+   "judul": "Harakat",
+   "lembar": [
+    "Topi Fathah: Bunyi A",
+    "Sandal Kasrah: Bunyi I",
+    "Dhammah dan Tiga Bunyi"
+   ],
+   "hal": 4,
+   "kb": 1888
+  },
+  {
+   "id": "ngaji-5",
+   "bagian": "Ngaji",
+   "level": "5-5",
+   "judul": "Huruf Sambung",
+   "lembar": [
+    "Ba Ganti Bentuk",
+    "Ayo Baca dari Kanan!"
+   ],
+   "hal": 3,
+   "kb": 1822
+  },
+  {
+   "id": "ngaji-6",
+   "bagian": "Ngaji",
+   "level": "5-6",
+   "judul": "Tanda Bacaan",
+   "lembar": [
+    "Mad, Panjang Dua Ketukan",
+    "Serunya Tanwin: An, In, Un",
+    "Jagoan Sukun dan Tasydid"
+   ],
+   "hal": 4,
+   "kb": 1980
+  },
+  {
+   "id": "ngaji-7",
+   "bagian": "Ngaji",
+   "level": "5-7",
+   "judul": "Menuju Al-Qur'an",
+   "lembar": [
+    "Aku Baca Pelan-Pelan",
+    "Detektif Tanda Waqaf"
+   ],
+   "hal": 3,
+   "kb": 1920
+  },
+  {
+   "id": "ngaji-8",
+   "bagian": "Ngaji",
+   "level": "5-8",
+   "judul": "Tajwid Dasar",
+   "lembar": [
+    "Huruf yang Memantul",
+    "Empat Cara Baca Nun Mati"
+   ],
+   "hal": 3,
+   "kb": 1991
+  },
+  {
+   "id": "doa-1",
+   "bagian": "Doa",
+   "level": "4-1",
+   "judul": "Doa Harian",
+   "lembar": [
+    "Doa Tidur dan Makan",
+    "Kamar Mandi dan Bepergian",
+    "Sayang Ayah dan Ibu"
+   ],
+   "hal": 4,
+   "kb": 2187
+  },
+  {
+   "id": "surat-1",
+   "bagian": "Surat",
+   "level": "4-2",
+   "judul": "Surat Pendek 1: Al-Fatihah, An-Nas & Al-Falaq",
+   "lembar": [
+    "Aku Kenal Al-Fatihah",
+    "Allah Menjagaku"
+   ],
+   "hal": 3,
+   "kb": 1876
+  },
+  {
+   "id": "surat-2",
+   "bagian": "Surat",
+   "level": "4-2",
+   "judul": "Surat Pendek 2: Al-Ikhlas, Al-Lahab, An-Nasr & Al-Kafirun",
+   "lembar": [
+    "Allah Maha Esa",
+    "Puji Allah Saat Berhasil"
+   ],
+   "hal": 3,
+   "kb": 1841
+  },
+  {
+   "id": "surat-3",
+   "bagian": "Surat",
+   "level": "4-2",
+   "judul": "Surat Pendek 3: Al-Kautsar & Al-Ma'un",
+   "lembar": [
+    "Al-Kautsar, Nikmat yang Banyak",
+    "Al-Ma'un, Suka Menolong"
+   ],
+   "hal": 3,
+   "kb": 1861
+  },
+  {
+   "id": "surat-4",
+   "bagian": "Surat",
+   "level": "4-2",
+   "judul": "Surat Pendek 4: Quraisy & Al-Fil",
+   "lembar": [
+    "Kenalan dengan Quraisy & Al-Fil",
+    "Kisah Pasukan Gajah"
+   ],
+   "hal": 3,
+   "kb": 2450
+  },
+  {
+   "id": "membaca-1",
+   "bagian": "Membaca",
+   "level": "3-1",
+   "judul": "Kenal Huruf & Bunyinya",
+   "lembar": [
+    "Teman Vokal a i u e o",
+    "Berburu Huruf b sampai m",
+    "Petualangan n sampai z"
+   ],
+   "hal": 4,
+   "kb": 2660
+  },
+  {
+   "id": "membaca-2",
+   "bagian": "Membaca",
+   "level": "3-2",
+   "judul": "Huruf Besar, Kecil & Mirip",
+   "lembar": [
+    "Si Besar dan Si Kecil",
+    "Detektif Huruf Mirip"
+   ],
+   "hal": 3,
+   "kb": 1993
+  },
+  {
+   "id": "membaca-3",
+   "bagian": "Membaca",
+   "level": "3-3",
+   "judul": "Suku Kata",
+   "lembar": [
+    "Bola dan Buku",
+    "Si Kucing Pintar Membaca",
+    "Di Rumah Andi"
+   ],
+   "hal": 4,
+   "kb": 2442
+  },
+  {
+   "id": "membaca-4",
+   "bagian": "Membaca",
+   "level": "3-4",
+   "judul": "Membaca Kata",
+   "lembar": [
+    "Ayo Baca Dua Suku Kata!",
+    "Hebat! Tiga Suku Kata"
+   ],
+   "hal": 3,
+   "kb": 2394
+  },
+  {
+   "id": "membaca-5",
+   "bagian": "Membaca",
+   "level": "3-5",
+   "judul": "Suku Kata Tertutup",
+   "lembar": [
+    "Tutup dengan n, m, t",
+    "Seru dengan ng dan ny"
+   ],
+   "hal": 3,
+   "kb": 2260
+  },
+  {
+   "id": "membaca-6",
+   "bagian": "Membaca",
+   "level": "3-6",
+   "judul": "Kalimat & Tanda Baca",
+   "lembar": [
+    "Aku Bisa Baca Kalimat!",
+    "Jagoan Tanda Baca"
+   ],
+   "hal": 3,
+   "kb": 2090
+  },
+  {
+   "id": "membaca-7",
+   "bagian": "Membaca",
+   "level": "3-7",
+   "judul": "Memahami Bacaan",
+   "lembar": [
+    "Rani dan Miko di Taman",
+    "Bunga Dodo Mekar"
+   ],
+   "hal": 3,
+   "kb": 2232
+  },
+  {
+   "id": "menulis-1",
+   "bagian": "Menulis",
+   "level": "2-1",
+   "judul": "Siap Menulis",
+   "lembar": [
+    "Aku Siap Menulis",
+    "Jago Bikin Garis"
+   ],
+   "hal": 3,
+   "kb": 2117
+  },
+  {
+   "id": "menulis-2",
+   "bagian": "Menulis",
+   "level": "2-2",
+   "judul": "Menulis Angka & Huruf",
+   "lembar": [
+    "Jago Menulis Angka",
+    "Teman Huruf Kecil",
+    "Hebat Huruf Besar"
+   ],
+   "hal": 4,
+   "kb": 1987
+  },
+  {
+   "id": "menulis-3",
+   "bagian": "Menulis",
+   "level": "2-3",
+   "judul": "Menulis Kata & Kalimat",
+   "lembar": [
+    "Nama dan Kata Pertamaku",
+    "Aku Bisa Menulis Kalimat"
+   ],
+   "hal": 3,
+   "kb": 1974
+  },
+  {
+   "id": "berhitung-1",
+   "bagian": "Berhitung",
+   "level": "1-1",
+   "judul": "Angka 1–10",
+   "lembar": [
+    "Ayo Hitung 1 sampai 5!",
+    "Hebat, Sampai 10!"
+   ],
+   "hal": 3,
+   "kb": 2225
+  },
+  {
+   "id": "berhitung-2",
+   "bagian": "Berhitung",
+   "level": "1-2",
+   "judul": "Membandingkan & Urutan",
+   "lembar": [
+    "Banyak atau Sedikit?",
+    "Ayo Bandingkan Benda!",
+    "Barisan Angka"
+   ],
+   "hal": 4,
+   "kb": 2859
+  },
+  {
+   "id": "berhitung-3",
+   "bagian": "Berhitung",
+   "level": "1-3",
+   "judul": "Angka 11–20, Bentuk & Pola",
+   "lembar": [
+    "Ayo Berhitung 11–20!",
+    "Tebak Bentuk Yuk!",
+    "Detektif Pola"
+   ],
+   "hal": 4,
+   "kb": 2086
+  },
+  {
+   "id": "berhitung-4",
+   "bagian": "Berhitung",
+   "level": "1-4",
+   "judul": "Tambah & Kurang sampai 20",
+   "lembar": [
+    "Ayo Gabungkan!",
+    "Berapa Sisanya?",
+    "Jagoan Sampai 20"
+   ],
+   "hal": 4,
+   "kb": 2269
+  },
+  {
+   "id": "berhitung-5",
+   "bagian": "Berhitung",
+   "level": "1-5",
+   "judul": "Bilangan sampai 100",
+   "lembar": [
+    "Puluhan dan Satuan",
+    "Buaya Lapar & Loncat Katak"
+   ],
+   "hal": 3,
+   "kb": 1964
+  },
+  {
+   "id": "berhitung-6",
+   "bagian": "Berhitung",
+   "level": "1-6",
+   "judul": "Tambah & Kurang sampai 100",
+   "lembar": [
+    "Permen Puluhan dan Satuan",
+    "Jago Simpan dan Pinjam"
+   ],
+   "hal": 3,
+   "kb": 1911
+  },
+  {
+   "id": "berhitung-7",
+   "bagian": "Berhitung",
+   "level": "1-7",
+   "judul": "Perkalian & Pembagian",
+   "lembar": [
+    "Jago Perkalian 2, 5, dan 10",
+    "Ayo Berbagi Rata!"
+   ],
+   "hal": 3,
+   "kb": 1998
+  },
+  {
+   "id": "berhitung-8",
+   "bagian": "Berhitung",
+   "level": "1-8",
+   "judul": "Hitung Sehari-hari",
+   "lembar": [
+    "Hari Seru dan Jam Pintar",
+    "Ayo Belanja di Warung"
+   ],
+   "hal": 3,
+   "kb": 1994
+  },
+  {
+   "id": "inggris-1",
+   "bagian": "Inggris",
+   "level": "6-1",
+   "judul": "Hello! (Sapaan)",
+   "lembar": [
+    "Hello! Ayo Menyapa",
+    "Apa Kabar, Teman?"
+   ],
+   "hal": 3,
+   "kb": 2012
+  },
+  {
+   "id": "inggris-2",
+   "bagian": "Inggris",
+   "level": "6-2",
+   "judul": "Numbers 1–10",
+   "lembar": [
+    "Yuk Hitung: One sampai Five",
+    "Jago Hitung: Six sampai Ten"
+   ],
+   "hal": 3,
+   "kb": 2132
+  },
+  {
+   "id": "inggris-3",
+   "bagian": "Inggris",
+   "level": "6-3",
+   "judul": "Colors (Warna)",
+   "lembar": [
+    "Ayo Kenal Empat Warna!",
+    "Jago Lima Warna Seru!"
+   ],
+   "hal": 3,
+   "kb": 1992
+  },
+  {
+   "id": "inggris-4",
+   "bagian": "Inggris",
+   "level": "6-4",
+   "judul": "Animals (Hewan)",
+   "lembar": [
+    "Teman Hewan di Rumah",
+    "Jalan-Jalan ke Kebun Binatang"
+   ],
+   "hal": 3,
+   "kb": 2665
+  },
+  {
+   "id": "inggris-5",
+   "bagian": "Inggris",
+   "level": "6-5",
+   "judul": "Fruits (Buah)",
+   "lembar": [
+    "Buah Manisku",
+    "Buah Segar Ceria"
+   ],
+   "hal": 3,
+   "kb": 2009
+  },
+  {
+   "id": "inggris-6",
+   "bagian": "Inggris",
+   "level": "6-6",
+   "judul": "My Body (Tubuhku)",
+   "lembar": [
+    "Wajahku yang Hebat",
+    "Tangan dan Kakiku"
+   ],
+   "hal": 3,
+   "kb": 2301
+  },
+  {
+   "id": "inggris-7",
+   "bagian": "Inggris",
+   "level": "6-7",
+   "judul": "My Family (Keluargaku)",
+   "lembar": [
+    "Ayah, Ibu, dan Saudara",
+    "Aku Sayang Keluargaku"
+   ],
+   "hal": 3,
+   "kb": 1827
+  },
+  {
+   "id": "inggris-8",
+   "bagian": "Inggris",
+   "level": "6-8",
+   "judul": "At Home & School",
+   "lembar": [
+    "Keliling Rumah",
+    "Ayo ke Sekolah"
+   ],
+   "hal": 3,
+   "kb": 2172
+  },
+  {
+   "id": "inggris-9",
+   "bagian": "Inggris",
+   "level": "6-9",
+   "judul": "Alphabet A–R",
+   "lembar": [
+    "Apple sampai Ice Cream",
+    "Petualangan J sampai R"
+   ],
+   "hal": 3,
+   "kb": 2563
+  },
+  {
+   "id": "inggris-10",
+   "bagian": "Inggris",
+   "level": "6-10",
+   "judul": "Alphabet S–Z & Lagu ABC",
+   "lembar": [
+    "Ayo Kenal S, T, U, V!",
+    "W, X, Y, Z dan Lagu ABC"
+   ],
+   "hal": 3,
+   "kb": 2314
+  }
+ ],
+ "gabungan": [
+  {
+   "nama": "Berhitung",
+   "file": "Lembar Kerja Anak Pinter - Berhitung.pdf",
+   "hal": 27,
+   "kb": 5250
+  },
+  {
+   "nama": "Doa",
+   "file": "Lembar Kerja Anak Pinter - Doa.pdf",
+   "hal": 4,
+   "kb": 1958
+  },
+  {
+   "nama": "Inggris",
+   "file": "Lembar Kerja Anak Pinter - Inggris.pdf",
+   "hal": 30,
+   "kb": 7021
+  },
+  {
+   "nama": "Membaca",
+   "file": "Lembar Kerja Anak Pinter - Membaca.pdf",
+   "hal": 23,
+   "kb": 5769
+  },
+  {
+   "nama": "Menulis",
+   "file": "Lembar Kerja Anak Pinter - Menulis.pdf",
+   "hal": 10,
+   "kb": 2700
+  },
+  {
+   "nama": "Ngaji",
+   "file": "Lembar Kerja Anak Pinter - Ngaji.pdf",
+   "hal": 28,
+   "kb": 4063
+  },
+  {
+   "nama": "SEMUA",
+   "file": "Lembar Kerja Anak Pinter - SEMUA.pdf",
+   "hal": 134,
+   "kb": 19803
+  },
+  {
+   "nama": "Surat Pendek",
+   "file": "Lembar Kerja Anak Pinter - Surat Pendek.pdf",
+   "hal": 12,
+   "kb": 2977
+  }
+ ]
+}
