@@ -135,22 +135,8 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1709266647497265');
 fbq('track','PageView');
-// InitiateCheckout: hanya saat form.id sukses membuat order (POST .../order), bukan saat tombol diklik dengan data salah
-(function(){
-  var X=XMLHttpRequest.prototype,open=X.open,sent=false;
-  X.open=function(m,u){
-    if(/^post$/i.test(m)&&String(u).split('?')[0].endsWith('/order'))this.addEventListener('load',function(){
-      try{
-        var d=this.responseType==='json'?this.response:JSON.parse(this.responseText);
-        if(sent||!d||!d.success||d.isDuplicateOrder)return;
-        sent=true;
-        var o=d.data||{};
-        fbq('track','InitiateCheckout',{content_name:'Anak Pinter: Ngaji & Calistung',value:129000,currency:'IDR',num_items:1},o._id?{eventID:'ic_'+o._id}:{});
-      }catch(e){}
-    });
-    return open.apply(this,arguments);
-  };
-})();
+// InitiateCheckout: langsung saat halaman checkout dibuka
+fbq('track','InitiateCheckout',{content_name:'Anak Pinter: Ngaji & Calistung',content_type:'product',value:129000,currency:'IDR',num_items:1});
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1709266647497265&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel -->
