@@ -126,6 +126,34 @@ body.ap{font-family:var(--badan);background:var(--krem);color:var(--tinta);font-
 @media(max-width:560px){.kform{padding:22px 16px 14px}.kform h1{font-size:23px}.kform .kepala img{width:46px;height:46px}.langkah li+li::before{width:14px}}
 footer.kaki{text-align:center;color:var(--abu);font-size:13px;font-weight:700;padding:0 0 30px}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1709266647497265');
+fbq('track','PageView');
+// InitiateCheckout: hanya saat form.id sukses membuat order (POST .../order), bukan saat tombol diklik dengan data salah
+(function(){
+  var X=XMLHttpRequest.prototype,open=X.open,sent=false;
+  X.open=function(m,u){
+    if(/^post$/i.test(m)&&String(u).split('?')[0].endsWith('/order'))this.addEventListener('load',function(){
+      try{
+        var d=this.responseType==='json'?this.response:JSON.parse(this.responseText);
+        if(sent||!d||!d.success||d.isDuplicateOrder)return;
+        sent=true;
+        var o=d.data||{};
+        fbq('track','InitiateCheckout',{content_name:'Anak Pinter: Ngaji & Calistung',value:129000,currency:'IDR',num_items:1},o._id?{eventID:'ic_'+o._id}:{});
+      }catch(e){}
+    });
+    return open.apply(this,arguments);
+  };
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1709266647497265&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body class="ap">
 
