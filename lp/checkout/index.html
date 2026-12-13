@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesan Anak Pinter — Ngaji & Calistung</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF6E0">
+<link rel="icon" href="../aset/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!-- form pemesanan (Mengantar / form.id) -->
+<link href="https://lebihfit.form.id/css/app.css" rel="stylesheet"/>
+<style>
+:root{
+  --krem:#FFF6E0;--krem2:#FFEFC9;--tinta:#1F2A44;--tinta2:#4A5672;--abu:#8C93A6;
+  --toska:#2BB39A;--toska-tua:#1E8C78;--kuning:#FFC93C;--kuning-tua:#E8A800;--merah:#F26B5B;
+  --judul:'Baloo 2',system-ui,sans-serif;--badan:'Nunito',system-ui,sans-serif;
+  --bayang:0 4px 0 rgba(31,42,68,.08),0 14px 34px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body.ap{font-family:var(--badan);background:var(--krem);color:var(--tinta);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 8% 12%,rgba(255,201,60,.28) 0 120px,transparent 121px),radial-gradient(circle at 96% 70%,rgba(43,179,154,.16) 0 160px,transparent 161px);background-attachment:fixed}
+.ap img{max-width:100%;display:block}
+.ap a{color:inherit;text-decoration:none}
+.ap h1,.ap h2,.ap h3{font-family:var(--judul);line-height:1.15;margin:0;color:var(--tinta)}
+.wadah{width:min(1080px,100% - 32px);margin-inline:auto}
+
+/* bar atas */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,246,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,42,68,.06)}
+.bar .wadah{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.kembali{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--tinta2);font-size:15px}
+.kembali:hover{color:var(--tinta)}
+.merek{display:flex;align-items:center;gap:8px;font-family:var(--judul);font-weight:800;font-size:20px}
+.merek img{width:34px;height:34px;border-radius:10px}
+.aman{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--toska-tua);background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 1px rgba(30,140,120,.2)}
+@media(max-width:560px){.kembali span{display:none}.aman{display:none}}
+
+/* langkah */
+.langkah{display:flex;gap:8px;justify-content:center;margin:28px 0 22px;padding:0;list-style:none;flex-wrap:wrap}
+.langkah li{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--abu)}
+.langkah li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px #E4DCC6 inset;font-size:13px}
+.langkah li.on{color:var(--tinta)}
+.langkah li.on b{background:var(--kuning);box-shadow:0 3px 0 var(--kuning-tua)}
+.langkah li+li::before{content:"";width:28px;height:2px;background:#E4DCC6;border-radius:2px;margin-right:2px}
+
+/* tata letak */
+.isi{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-bottom:60px}
+@media(max-width:900px){.isi{grid-template-columns:1fr}.ringkas{order:-1}}
+
+.kartu{background:#fff;border-radius:26px;box-shadow:var(--bayang)}
+
+/* kartu form */
+.kform{padding:28px 26px 18px}
+.kform .kepala{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.kform .kepala img{width:58px;height:58px;flex:none}
+.kform h1{font-size:28px}
+.kform .sub{color:var(--tinta2);font-weight:700;margin:2px 0 0;font-size:15px}
+.wadah-form{margin-top:14px;min-height:340px;position:relative}
+.memuat{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:var(--abu);font-weight:800}
+.memuat i{width:34px;height:34px;margin:auto;border-radius:50%;border:4px solid var(--krem2);border-top-color:var(--toska);animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.wadah-form.siap .memuat{display:none}
+.catatan{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;padding:14px 16px;border-radius:16px;background:var(--krem);font-size:14px;font-weight:700;color:var(--tinta2)}
+
+/* ringkasan pesanan */
+.ringkas{position:sticky;top:82px;overflow:hidden}
+@media(max-width:900px){.ringkas{position:static}}
+.ringkas .foto{position:relative;aspect-ratio:16/9;background:var(--krem2)}
+.ringkas .foto img{width:100%;height:100%;object-fit:cover}
+.ringkas .foto .pita{position:absolute;left:14px;top:14px;background:var(--merah);color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ringkas .badan{padding:20px 22px 22px}
+.ringkas h2{font-size:22px}
+.ringkas .tag{color:var(--tinta2);font-weight:700;font-size:14px;margin-top:2px}
+.harga{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.harga .nominal{font-family:var(--judul);font-weight:800;font-size:40px;line-height:1;color:var(--toska-tua)}
+.harga .coret{text-decoration:line-through;color:var(--abu);font-weight:800}
+.harga-ket{font-size:14px;font-weight:800;color:var(--tinta2)}
+.ceklis{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px;border-top:2px dashed #EFE6CF;padding-top:16px}
+.ceklis li{display:flex;gap:10px;font-weight:700;font-size:14.5px}
+.ceklis li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--toska);color:#fff;display:grid;place-items:center;font-weight:900;font-size:12px;margin-top:1px}
+.lipat{display:none}
+@media(max-width:900px){
+  .ringkas{display:grid;grid-template-columns:110px 1fr}
+  .ringkas .foto{aspect-ratio:auto;height:100%}
+  .ringkas .foto img{object-position:6% 60%}
+  .ringkas .foto .pita{left:8px;top:8px;font-size:11px;padding:3px 8px}
+  .ringkas .badan{padding:14px 16px}
+  .ringkas h2{font-size:18px}
+  .harga{margin:6px 0 0}.harga .nominal{font-size:28px}
+  .ringkas .ceklis{display:none;grid-column:1/-1;margin:0;padding:14px 16px 16px}
+  .ringkas.buka .ceklis{display:grid}
+  .lipat{display:inline-flex;align-items:center;gap:4px;margin-top:6px;background:none;border:0;padding:0;font:inherit;font-weight:900;font-size:13px;color:var(--toska-tua);cursor:pointer}
+}
+.jaminan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.jaminan div{background:#fff;border-radius:16px;padding:12px 10px;text-align:center;font-size:12.5px;font-weight:800;color:var(--tinta2);box-shadow:var(--bayang)}
+.jaminan div span{display:block;font-size:20px;margin-bottom:2px}
+@media(max-width:900px){.jaminan{display:none}}
+
+/* ===== penyesuaian tampilan form widget ===== */
+#app{background-color:transparent !important;text-align:left;font-family:var(--badan) !important}
+.embed-sealHide,.embed-leftHide,.bottom-bar-text{display:none !important}
+.embed-rightHide{flex:0 0 100% !important;width:100% !important;max-width:100% !important;margin:auto}
+.embed-bgHide{box-shadow:none !important;background:transparent;border:none !important;padding:1px 0 !important;margin:0}
+.embed-topSpace{margin:auto !important}
+.embed-wrapper{height:auto !important;overflow:initial !important}
+.embed-notopMargin{margin:0 !important}
+.embed-gap{gap:10px !important}
+.wadah-form #app,.wadah-form #app *{font-family:var(--badan) !important}
+.wadah-form input:not([type=checkbox]):not([type=radio]),.wadah-form select,.wadah-form textarea{border-radius:14px !important;border:2px solid #E9E1CC !important;background:#FFFDF7 !important;min-height:48px;font-size:16px !important;color:var(--tinta) !important;box-shadow:none !important;transition:border-color .15s}
+.wadah-form input:focus,.wadah-form select:focus,.wadah-form textarea:focus{border-color:var(--toska) !important;background:#fff !important;outline:none !important}
+.wadah-form label{font-weight:800 !important;color:var(--tinta) !important}
+.wadah-form button[type=submit],.wadah-form .btn-primary,.wadah-form .btn-order{background:var(--kuning) !important;color:var(--tinta) !important;border:0 !important;border-radius:999px !important;font-weight:900 !important;font-size:18px !important;min-height:56px;box-shadow:0 5px 0 var(--kuning-tua) !important;transition:transform .1s,box-shadow .1s}
+.wadah-form button[type=submit]:hover,.wadah-form .btn-primary:hover,.wadah-form .btn-order:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--kuning-tua) !important}
+.wadah-form button[type=submit]:active,.wadah-form .btn-primary:active,.wadah-form .btn-order:active{transform:translateY(3px);box-shadow:0 2px 0 var(--kuning-tua) !important}
+
+.wadah-form .container-sm,.wadah-form .embed-wrapper{max-width:100% !important;width:100% !important;padding-left:0 !important;padding-right:0 !important}
+.wadah-form button[style*="--bg-color"]{--bg-color:#FFC93C !important;color:var(--tinta) !important;border-radius:999px !important;font-weight:900 !important;box-shadow:0 5px 0 var(--kuning-tua) !important;transition:transform .1s,box-shadow .1s}
+.wadah-form button[style*="--bg-color"] *{color:var(--tinta) !important;fill:currentColor}
+.wadah-form button[style*="--bg-color"]:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--kuning-tua) !important}
+.wadah-form button[style*="--bg-color"]:active{transform:translateY(3px);box-shadow:0 2px 0 var(--kuning-tua) !important}
+.ringkas>.ceklis{padding:16px 22px 22px;margin:0 22px 0;padding-left:0;padding-right:0}
+.ap .kform{overflow:hidden}
+@media(max-width:560px){.kform{padding:22px 16px 14px}.kform h1{font-size:23px}.kform .kepala img{width:46px;height:46px}.langkah li+li::before{width:14px}}
+footer.kaki{text-align:center;color:var(--abu);font-size:13px;font-weight:700;padding:0 0 30px}
+</style>
+</head>
+<body class="ap">
+
+<header class="bar">
+  <div class="wadah">
+    <a class="kembali" href="../#harga">← <span>Kembali</span></a>
+    <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="">Anak Pinter</a>
+    <span class="aman">🔒 Data aman</span>
+  </div>
+</header>
+
+<main class="wadah">
+  <ol class="langkah" aria-label="Langkah pemesanan">
+    <li class="on"><b>1</b>Isi data</li>
+    <li><b>2</b>Bayar</li>
+    <li><b>3</b>Mulai belajar</li>
+  </ol>
+
+  <div class="isi">
+    <section class="kartu kform" aria-labelledby="judulForm">
+      <div class="kepala">
+        <img src="../aset/semangat.png" alt="">
+        <div>
+          <h1 id="judulForm">Tinggal satu langkah lagi</h1>
+          <p class="sub">Isi data Ayah/Bunda di bawah, lalu lanjut ke pembayaran.</p>
+        </div>
+      </div>
+
+      <div class="wadah-form" id="wadahForm">
+        <div class="memuat" aria-live="polite"><i></i>Menyiapkan form pemesanan…</div>
+        <mengantar-form-widget id="mengantar-form-widget" url="anakpinter" domain="lebihfit.form.id" embed="true"
+          settings='{"type": "page",
+            "popupButtonText": "Klik untuk pemesanan",
+            "popupText": "Form Pemesanan",
+            "popupButtonColor": "#2e47ba",
+            "redirectTo": "https://lebihfit.form.id",
+            "isFbPixel": "true",
+            "isHideBackground": "true",
+            "isNoMargin": "false",
+            "isGtm": "true"}'
+        ></mengantar-form-widget>
+      </div>
+
+      <div class="catatan">💬 <span>Pastikan nomor WhatsApp aktif, ya, supaya info pesanan bisa sampai ke Ayah/Bunda.</span></div>
+    </section>
+
+    <aside class="kartu ringkas" id="ringkas" aria-label="Ringkasan pesanan">
+      <div class="foto">
+        <img src="../aset/frame-ngaji-1.jpg" alt="Cuplikan video modul Ngaji">
+        <span class="pita">Hemat 35%</span>
+      </div>
+      <div class="badan">
+        <h2>Anak Pinter: Ngaji &amp; Calistung</h2>
+        <div class="tag">Akses semua modul · sekali bayar</div>
+        <div class="harga"><span class="nominal">Rp129.000</span><span class="coret">Rp199.000</span></div>
+        <div class="harga-ket">Tanpa langganan bulanan</div>
+        <button class="lipat" type="button" aria-expanded="false" aria-controls="isiPaket">Lihat isi paket ▾</button>
+      </div>
+      <ul class="ceklis" id="isiPaket">
+        <li>40 modul: Ngaji, Doa, Surat Pendek, Membaca, Menulis, Berhitung, Bahasa Inggris</li>
+        <li>Lebih dari 2,5 jam video materi bareng Andi &amp; Intan</li>
+        <li>273 soal bergambar + video pembahasan tiap soal</li>
+        <li>93 lembar kerja PDF siap cetak + kunci jawaban</li>
+        <li>Panduan latihan untuk Ayah/Bunda</li>
+        <li>Medali tiap level &amp; sertifikat tiap pelajaran</li>
+      </ul>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="kaki">© 2026 jadianakpinter · Anak Pinter</footer>
+
+<script src="https://lebihfit.form.id/app.js"></script>
+<script>
+/* lipat isi paket (HP) */
+(() => {
+  const r = document.getElementById('ringkas'), b = r.querySelector('.lipat');
+  b.onclick = () => { const on = r.classList.toggle('buka'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Tutup isi paket ▴' : 'Lihat isi paket ▾'; };
+})();
+/* sembunyikan "memuat" begitu form muncul */
+(() => {
+  const w = document.getElementById('wadahForm');
+  const cek = () => { const el = w.querySelector('mengantar-form-widget'); if (el && (el.children.length || (el.shadowRoot && el.shadowRoot.childElementCount)) || w.querySelector('form,input')) { w.classList.add('siap'); return true; } };
+  if (!cek()) { const mo = new MutationObserver(() => cek() && mo.disconnect()); mo.observe(w, { childList: true, subtree: true }); setTimeout(() => w.classList.add('siap'), 12000); }
+})();
+</script>
+</body>
+</html>

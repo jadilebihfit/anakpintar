@@ -561,7 +561,7 @@ const ATUR = {
   HARGA: "Rp129.000",
   HARGA_CORET: "Rp199.000",
   KETERANGAN: "sekali bayar, tanpa langganan",
-  LINK_BELI: "",        // contoh: link checkout
+  LINK_BELI: "checkout/",   // halaman checkout (form pemesanan)
   APP: "https://jadilebihfit.github.io/anakpintar/",
   TEKS_TOMBOL_GRATIS: "Mulai Belajar Gratis"
 };
@@ -579,7 +579,7 @@ const ATUR = {
     beli.textContent = ATUR.TEKS_TOMBOL_GRATIS;
     beli.href = ATUR.APP;
   }
-  if (beli.href.startsWith('http')) { beli.target = '_blank'; beli.rel = 'noopener'; }
+  if (beli.getAttribute('href').startsWith('http')) { beli.target = '_blank'; beli.rel = 'noopener'; }
 })();
 
 /* kurikulum */
