@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terima kasih! — Anak Pinter</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF6E0">
+<link rel="icon" href="../aset/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --krem:#FFF6E0;--krem2:#FFEFC9;--tinta:#1F2A44;--tinta2:#4A5672;--abu:#8C93A6;
+  --toska:#2BB39A;--toska-tua:#1E8C78;--kuning:#FFC93C;--kuning-tua:#E8A800;--merah:#F26B5B;--hijau-wa:#25D366;
+  --judul:'Baloo 2',system-ui,sans-serif;--badan:'Nunito',system-ui,sans-serif;
+  --bayang:0 4px 0 rgba(31,42,68,.08),0 14px 34px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body.ap{font-family:var(--badan);background:var(--krem);color:var(--tinta);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 8% 12%,rgba(255,201,60,.28) 0 120px,transparent 121px),radial-gradient(circle at 96% 70%,rgba(43,179,154,.16) 0 160px,transparent 161px);background-attachment:fixed}
+.ap img{max-width:100%;display:block}
+.ap a{color:inherit;text-decoration:none}
+.ap h1,.ap h2,.ap h3{font-family:var(--judul);line-height:1.15;margin:0;color:var(--tinta)}
+.wadah{width:min(720px,100% - 32px);margin-inline:auto}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,246,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,42,68,.06)}
+.bar .wadah{display:flex;align-items:center;justify-content:center;height:62px}
+.merek{display:flex;align-items:center;gap:8px;font-family:var(--judul);font-weight:800;font-size:20px}
+.merek img{width:34px;height:34px;border-radius:10px}
+
+.langkah{display:flex;gap:8px;justify-content:center;margin:28px 0 22px;padding:0;list-style:none;flex-wrap:wrap}
+.langkah li{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--tinta)}
+.langkah li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--toska);color:#fff;font-size:13px;box-shadow:0 3px 0 var(--toska-tua)}
+.langkah li.on b{background:var(--kuning);color:var(--tinta);box-shadow:0 3px 0 var(--kuning-tua)}
+.langkah li+li::before{content:"";width:28px;height:2px;background:var(--toska);border-radius:2px;margin-right:2px}
+
+.kartu{background:#fff;border-radius:26px;box-shadow:var(--bayang)}
+.utama{position:relative;overflow:hidden;text-align:center;padding:34px 26px 28px}
+.utama .maskot{width:150px;height:150px;object-fit:contain;margin:0 auto 6px;animation:loncat 2.4s ease-in-out infinite}
+@keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.utama h1{font-size:34px}
+.utama .sub{color:var(--tinta2);font-weight:700;margin:8px auto 0;max-width:470px}
+.nomor{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--krem);font-weight:800;font-size:14px;color:var(--tinta2)}
+.nomor b{color:var(--tinta);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.nomor[hidden]{display:none}
+.konfeti{position:absolute;inset:0;pointer-events:none}
+.konfeti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;opacity:.9;animation:jatuh linear forwards}
+@keyframes jatuh{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+
+.berikut{margin-top:22px;padding:26px}
+.berikut h2{font-size:24px;margin-bottom:14px}
+.alur{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.alur li{display:flex;gap:14px;align-items:flex-start}
+.alur li b{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--krem2);font-family:var(--judul);font-size:18px}
+.alur li strong{display:block;font-size:16.5px}
+.alur li span{color:var(--tinta2);font-weight:700;font-size:14.5px}
+
+.tombol{display:grid;gap:12px;margin-top:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-weight:900;font-size:17px;transition:transform .1s,box-shadow .1s}
+.btn-utama{background:var(--kuning);color:var(--tinta);box-shadow:0 5px 0 var(--kuning-tua)}
+.btn-utama:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--kuning-tua)}
+.btn-utama:active{transform:translateY(3px);box-shadow:0 2px 0 var(--kuning-tua)}
+.btn-wa{background:#fff;color:var(--tinta);box-shadow:0 0 0 2px #E4DCC6 inset}
+.btn-wa:hover{box-shadow:0 0 0 2px var(--hijau-wa) inset}
+.btn-wa svg{width:22px;height:22px;fill:var(--hijau-wa)}
+.btn[hidden]{display:none}
+
+.catatan{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--krem);font-size:14px;font-weight:700;color:var(--tinta2)}
+footer.kaki{text-align:center;color:var(--abu);font-size:13px;font-weight:700;padding:30px 0}
+@media(max-width:560px){.utama{padding:28px 18px 24px}.utama h1{font-size:28px}.utama .maskot{width:120px;height:120px}.berikut{padding:22px 18px}.langkah li+li::before{width:14px}}
+@media(prefers-reduced-motion:reduce){.utama .maskot{animation:none}.konfeti{display:none}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){if(arguments[0]==='init'){if(n.sudah[arguments[1]])return;n.sudah[arguments[1]]=1}n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.sudah={};/* init ganda (widget form.id) diabaikan */if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1709266647497265');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1709266647497265&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body class="ap">
+
+<header class="bar">
+  <div class="wadah">
+    <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="">Anak Pinter</a>
+  </div>
+</header>
+
+<main class="wadah">
+  <ol class="langkah" aria-label="Langkah pemesanan">
+    <li><b>✓</b>Isi data</li>
+    <li><b>✓</b>Bayar</li>
+    <li class="on"><b>3</b>Mulai belajar</li>
+  </ol>
+
+  <section class="kartu utama" aria-labelledby="judul">
+    <div class="konfeti" id="konfeti" aria-hidden="true"></div>
+    <img class="maskot" src="../aset/hore.png" alt="">
+    <h1 id="judul">Hore, terima kasih!</h1>
+    <p class="sub">Pesanan Ayah/Bunda sudah kami terima. Sebentar lagi si kecil bisa mulai belajar Ngaji &amp; Calistung bareng Andi &amp; Intan.</p>
+    <div class="nomor" id="nomor" hidden>No. pesanan <b id="nomorIsi"></b></div>
+  </section>
+
+  <section class="kartu berikut" aria-labelledby="judulBerikut">
+    <h2 id="judulBerikut">Langkah berikutnya</h2>
+    <ol class="alur">
+      <li><b>1</b><div><strong>Pastikan pembayaran selesai</strong><span>Kalau belum sempat bayar, selesaikan dulu lewat link pembayaran yang dikirim ke WhatsApp/email.</span></div></li>
+      <li><b>2</b><div><strong>Cek WhatsApp &amp; email</strong><span>Info akses Anak Pinter kami kirim ke nomor dan email yang Ayah/Bunda isi di form.</span></div></li>
+      <li><b>3</b><div><strong>Buka Anak Pinter</strong><span>Bisa di HP, tablet, atau laptop. Tambahkan ke layar utama supaya gampang dibuka si kecil.</span></div></li>
+    </ol>
+
+    <div class="tombol">
+      <a class="btn btn-utama" id="btnApp" href="#">Buka Anak Pinter →</a>
+      <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+        Tanya admin via WhatsApp
+      </a>
+    </div>
+
+    <div class="catatan">💬 <span>Belum dapat info akses dalam 1×24 jam? Cek folder spam/promosi di email, atau hubungi admin.</span></div>
+  </section>
+</main>
+
+<footer class="kaki">© 2026 jadianakpinter · Anak Pinter</footer>
+
+<script>
+/* ===== ATUR DI SINI =====
+   WA kosong = tombol WhatsApp disembunyikan. Format 62xxxxxxxxxx (tanpa + / 0 di depan). */
+const ATUR = {
+  APP: "https://jadilebihfit.github.io/anakpintar/",
+  WA: "",
+  PESAN_WA: "Halo admin Anak Pinter, saya sudah pesan. No. pesanan: "
+};
+(() => {
+  const q = new URLSearchParams(location.search);
+  const no = (q.get('order') || q.get('order_id') || '').replace(/[^\w-]/g, '').slice(0, 60);
+  if (no) { document.getElementById('nomorIsi').textContent = '#' + no; document.getElementById('nomor').hidden = false; }
+  document.getElementById('btnApp').href = ATUR.APP;
+  if (ATUR.WA) { const w = document.getElementById('btnWa'); w.href = 'https://wa.me/' + ATUR.WA + '?text=' + encodeURIComponent(ATUR.PESAN_WA + (no || '-')); w.hidden = false; }
+  /* konfeti sekali */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const k = document.getElementById('konfeti'), warna = ['#FFC93C', '#2BB39A', '#F26B5B', '#7A5BD6', '#4FA3E0'];
+    for (let i = 0; i < 46; i++) { const c = document.createElement('i'); c.style.left = Math.random() * 100 + '%'; c.style.background = warna[i % warna.length]; c.style.animationDuration = 2.2 + Math.random() * 2 + 's'; c.style.animationDelay = Math.random() * .8 + 's'; k.appendChild(c); }
+  }
+})();
+</script>
+</body>
+</html>
