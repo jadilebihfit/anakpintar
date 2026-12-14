@@ -46,10 +46,10 @@ const menit = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(
 const poster = id => `data/poster/${id}.jpg`;
 
 /* ---------------- video (link bertoken, tanpa tombol unduh) ---------------- */
-// Halaman dari GitHub Pages / domain sendiri -> video diambil dari server NAS (Tailscale Funnel).
-// Dibuka langsung dari server NAS (port 4325 atau *.ts.net) -> server yang sama.
-const SERVER_VIDEO = 'https://anakpinter.tail7d0759.ts.net/';
-const SERVER = (location.port === '4325' || location.hostname === 'localhost' || location.hostname.endsWith('.ts.net')) ? '' : SERVER_VIDEO;
+// Video & lembar kerja diambil dari Cloudflare (Worker anakpinter-video + R2, sumber: ../r2).
+// Cuma kalau dibuka lewat serve.js lokal (port 4325) pakai server yang sama.
+const SERVER_VIDEO = 'https://anakpinter-video.anakpinter-r2.workers.dev/';
+const SERVER = location.port === '4325' ? '' : SERVER_VIDEO;
 async function pasangSrc(v, id, file) {
   try { const r = await fetch(SERVER + 'api/video?f=' + encodeURIComponent(id + '/' + file)); const j = await r.json(); if (j.url) { v.src = SERVER ? new URL(j.url, SERVER).href : j.url; return; } } catch {}
   v.outerHTML = '<p class="kosong">Video belum bisa diputar. Pastikan aplikasi dibuka lewat server Anak Pinter.</p>';
