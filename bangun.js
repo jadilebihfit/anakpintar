@@ -1,6 +1,6 @@
-// Kumpulkan data semua modul -> app/data/katalog.json (+ poster tiap modul). Jalankan ulang setiap ada modul baru.
+// Kumpulkan data semua modul -> app/platformlms/data/katalog.json (+ poster tiap modul). Jalankan ulang setiap ada modul baru.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const AKAR = path.join(__dirname, '..'), MODUL = path.join(AKAR, 'modul'), OUT = path.join(__dirname, 'data');
+const AKAR = path.join(__dirname, '..'), MODUL = path.join(AKAR, 'modul'), OUT = path.join(__dirname, 'platformlms/data');
 fs.mkdirSync(path.join(OUT, 'poster'), { recursive: true });
 const DAFTAR = require(path.join(AKAR, 'cetak/modul.json'));
 const durasi = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();

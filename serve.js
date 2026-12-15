@@ -66,7 +66,7 @@ http.createServer((req, res) => {
     res.writeHead(404); return res.end();
   }
   // 4) file aplikasi (folder modul/ tidak dibuka sama sekali)
-  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  const f = path.join(APP, u.endsWith('/') ? u + 'index.html' : u);
   if (!path.resolve(f).startsWith(path.resolve(APP) + path.sep) || /(^|[\\/])(serve|bangun)\.js$/.test(f)) { res.writeHead(403); return res.end(); }
   const type = MIME[path.extname(f).toLowerCase()]; if (!type) { res.writeHead(404); return res.end(); }
   kirimFile(req, res, f, { 'Content-Type': type, 'Cache-Control': type.startsWith('image') ? 'public, max-age=86400' : 'no-cache' });
