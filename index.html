@@ -84,8 +84,7 @@ section{padding:88px 0}
 .demo .putar:hover .tombol-putar{transform:translate(-50%,-50%) scale(1.08)}
 .demo .lbl-putar{position:absolute;left:12px;bottom:12px;background:rgba(31,42,68,.85);color:#fff;font-weight:900;font-size:14px;border-radius:99px;padding:6px 14px}
 /* mockup produk (di atas bagian masalah) */
-.demo-sek{padding:24px 0 80px}
-.demo-sek .demo{max-width:980px;margin:30px auto 0;text-align:left}
+.masalah .mockup{margin-bottom:64px}
 .mockup{position:relative;max-width:860px;margin:0 auto;padding:0 9% 9%}
 .mockup .tv{transform:none}.mockup .tv img{height:auto}
 .mockup .hp{position:absolute;bottom:0;width:23%;background:var(--tinta);border-radius:24px;padding:7px;box-shadow:0 8px 0 #0f1628,0 24px 44px rgba(31,42,68,.28)}
@@ -324,33 +323,25 @@ fbq('track','ViewContent',{content_name:'Anak Pinter: Ngaji & Calistung',content
       </div>
     </div>
     <div class="layar">
-  <div class="mockup">
-    <div class="tv"><img src="lp/aset/frame-ngaji-1.jpg" width="1280" height="720" alt="Video materi Ngaji bareng Andi dan Intan"></div>
-    <div class="hp kiri"><img src="lp/aset/app-soal.jpg" width="360" height="780" alt="Soal bergambar di aplikasi Anak Pinter"></div>
-    <div class="hp kanan"><img src="lp/aset/app-medali.jpg" width="360" height="780" alt="Nilai dan medali di aplikasi Anak Pinter"></div>
-    <div class="gelembung">Video, soal, sampai medali 🏅</div>
-  </div>
+      <div class="tv demo" id="demo">
+        <button class="putar" type="button" aria-label="Putar video demo Anak Pinter (2 menit)">
+          <img src="lp/aset/demo-poster.jpg" width="1280" height="720" fetchpriority="high" alt="Demo aplikasi Anak Pinter bareng Andi dan Intan">
+          <span class="tombol-putar"></span><span class="lbl-putar">▶ Lihat demo 2 menit</span>
+        </button>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- VIDEO DEMO -->
-<section class="demo-sek" id="demo-video">
-  <div class="wadah tengah">
-    <span class="label">Demo aplikasi · 2 menit</span>
-    <h2 class="judul-sek">Lihat isi Anak Pinter sebelum beli</h2>
-        <div class="tv demo" id="demo">
-          <button class="putar" type="button" aria-label="Putar video demo Anak Pinter (2 menit)">
-            <img src="lp/aset/demo-poster.jpg" width="1280" height="720" loading="lazy" alt="Demo aplikasi Anak Pinter bareng Andi dan Intan">
-            <span class="tombol-putar"></span><span class="lbl-putar">▶ Lihat demo 2 menit</span>
-          </button>
-        </div>
   </div>
 </section>
 
 <!-- MASALAH -->
 <section class="masalah">
   <div class="wadah tengah">
+    <div class="mockup">
+      <div class="tv"><img loading="lazy" src="lp/aset/frame-ngaji-1.jpg" width="1280" height="720" alt="Video materi Ngaji bareng Andi dan Intan"></div>
+      <div class="hp kiri"><img loading="lazy" src="lp/aset/app-soal.jpg" width="360" height="780" alt="Soal bergambar di aplikasi Anak Pinter"></div>
+      <div class="hp kanan"><img loading="lazy" src="lp/aset/app-medali.jpg" width="360" height="780" alt="Nilai dan medali di aplikasi Anak Pinter"></div>
+      <div class="gelembung">Video, soal, sampai medali 🏅</div>
+    </div>
     <span class="label">Kenal sama situasi ini, Bun?</span>
     <h2 class="judul-sek">Anak mau belajar, asal caranya pas</h2>
     <div class="kartu3" style="text-align:left">
