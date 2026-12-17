@@ -74,10 +74,19 @@ section{padding:88px 0}
 @keyframes goyang{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-8px)}}
 .gelembung{position:absolute;right:6%;bottom:-11%;background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;font-size:15px;box-shadow:var(--bayang)}
 .gelembung::before{content:"";position:absolute;top:-8px;left:26px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+/* video demo: cuma poster ringan; video baru dimuat saat diklik (web tetap cepat) */
+.demo{transform:none;padding:10px}
+.demo .putar{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:16px;overflow:hidden}
+.demo .putar img,.demo video{border-radius:16px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;display:block;background:#000}
+.demo .tombol-putar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--kuning);box-shadow:0 6px 0 var(--kuning-tua),0 14px 30px rgba(31,42,68,.35);display:grid;place-items:center;transition:transform .2s}
+.demo .tombol-putar::after{content:"";margin-left:7px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--tinta)}
+.demo .putar:hover .tombol-putar{transform:translate(-50%,-50%) scale(1.08)}
+.demo .lbl-putar{position:absolute;left:12px;bottom:12px;background:rgba(31,42,68,.85);color:#fff;font-weight:900;font-size:14px;border-radius:99px;padding:6px 14px}
 @media(max-width:860px){
-  .hero .wadah{grid-template-columns:1fr;gap:70px}
-  .layar{margin:0 10px 50px}
-  .bintang-maskot{width:86px;right:-6px;top:-40px}
+  .hero{padding-top:28px}
+  .hero .wadah{grid-template-columns:1fr;gap:34px}
+  .layar{margin:0 6px;order:-1}
+  .bintang-maskot{width:70px;right:-6px;top:-34px}
 }
 
 /* masalah */
@@ -302,9 +311,12 @@ fbq('track','ViewContent',{content_name:'Anak Pinter: Ngaji & Calistung',content
     </div>
     <div class="layar">
       <img class="bintang-maskot" src="lp/aset/hore.png" alt="">
-      <div class="tv"><img src="lp/aset/frame-ngaji-1.jpg" alt="Cuplikan video Ngaji: Andi dan Intan belajar ta'awudz dan basmalah"></div>
-      <div class="tv2"><img src="lp/aset/frame-berhitung-1.jpg" alt="Cuplikan video Berhitung gaya pixel"></div>
-      <div class="gelembung">“Ayo hitung bareng!” 🎮</div>
+      <div class="tv demo" id="demo">
+        <button class="putar" type="button" aria-label="Putar video demo Anak Pinter (2 menit)">
+          <img src="lp/aset/demo-poster.jpg" width="1280" height="720" fetchpriority="high" alt="Demo aplikasi Anak Pinter bareng Andi dan Intan">
+          <span class="tombol-putar"></span><span class="lbl-putar">▶ Lihat demo 2 menit</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -567,6 +579,16 @@ fbq('track','ViewContent',{content_name:'Anak Pinter: Ngaji & Calistung',content
 
 <div class="cta-hp" id="ctaHp"><a class="tombol js-cta" href="#harga">Mulai Belajar Sekarang</a></div>
 
+<script>
+/* video demo hero: file mp4 baru diunduh setelah tombol putar diklik */
+document.querySelector('#demo .putar').addEventListener('click', function () {
+  const v = document.createElement('video');
+  v.src = 'lp/aset/demo.mp4'; v.poster = 'lp/aset/demo-poster.jpg'; v.controls = true; v.playsInline = true; v.autoplay = true;
+  v.setAttribute('playsinline', ''); v.width = 1280; v.height = 720;
+  this.replaceWith(v); v.play().catch(() => {});
+  if (window.fbq) fbq('trackCustom', 'PutarDemo');
+}, { once: true });
+</script>
 <script>
 /* ===== ATUR DI SINI =====
    HARGA kosong ("") = blok harga disembunyikan, tombol langsung buka app.
