@@ -55,7 +55,8 @@ section{padding:88px 0}
 
 /* hero */
 .hero{padding:56px 0 80px;position:relative;overflow:hidden}
-.hero .wadah{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero .wadah{display:grid;grid-template-columns:1.02fr 1fr;grid-template-areas:"judul layar" "isi layar";column-gap:48px;align-items:center}
+.hero-judul{grid-area:judul;align-self:end}.hero-isi{grid-area:isi;align-self:start}.layar{grid-area:layar}
 .hero h1{font-size:clamp(38px,5.6vw,64px);letter-spacing:-.01em}
 .hero h1 .stabilo{background:linear-gradient(transparent 58%,var(--kuning) 58% 90%,transparent 90%);padding:0 4px}
 .hero .lead{font-size:19px;color:var(--tinta2);margin:20px 0 28px;max-width:34em}
@@ -82,11 +83,21 @@ section{padding:88px 0}
 .demo .tombol-putar::after{content:"";margin-left:7px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--tinta)}
 .demo .putar:hover .tombol-putar{transform:translate(-50%,-50%) scale(1.08)}
 .demo .lbl-putar{position:absolute;left:12px;bottom:12px;background:rgba(31,42,68,.85);color:#fff;font-weight:900;font-size:14px;border-radius:99px;padding:6px 14px}
+/* mockup produk (di atas bagian masalah) */
+.mockup-sek{padding:10px 0 70px}
+.mockup{position:relative;max-width:860px;margin:0 auto;padding:0 9% 9%}
+.mockup .tv{transform:none}.mockup .tv img{height:auto}
+.mockup .hp{position:absolute;bottom:0;width:23%;background:var(--tinta);border-radius:24px;padding:7px;box-shadow:0 8px 0 #0f1628,0 24px 44px rgba(31,42,68,.28)}
+.mockup .hp img{border-radius:18px;width:100%;height:auto}
+.mockup .hp.kiri{left:0;transform:rotate(-5deg)}.mockup .hp.kanan{right:0;transform:rotate(5deg)}
+.mockup .gelembung{right:auto;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap}
+.mockup .gelembung::before{left:50%;margin-left:-8px}
 @media(max-width:860px){
-  .hero{padding-top:64px}
-  .hero .wadah{grid-template-columns:1fr;gap:34px}
-  .layar{margin:0 14px;order:-1}
-  .bintang-maskot{width:62px;right:2px;top:-58px}
+  .hero{padding-top:30px}
+  .hero .wadah{grid-template-columns:1fr;grid-template-areas:"judul" "layar" "isi";row-gap:22px}
+  .demo{padding:7px;border-radius:20px}
+  .mockup{padding:0 7% 12%}.mockup .hp{width:28%;border-radius:16px;padding:4px}.mockup .hp img{border-radius:12px}
+  .mockup .gelembung{font-size:13px;padding:8px 12px}
 }
 
 /* masalah */
@@ -292,9 +303,11 @@ fbq('track','ViewContent',{content_name:'Anak Pinter: Ngaji & Calistung',content
 <!-- HERO -->
 <section class="hero">
   <div class="wadah">
-    <div>
+    <div class="hero-judul">
       <span class="label">Ngaji · Calistung · Inggris · TK–SD awal</span>
       <h1>Belajar ngaji &amp; calistung yang bikin anak <span class="stabilo">minta lagi</span></h1>
+    </div>
+    <div class="hero-isi">
       <p class="lead">Andi &amp; Intan mengajak si kecil mengenal hijaiyah, doa harian, surat pendek, membaca, menulis, berhitung, sampai bahasa Inggris lewat video seru. Setelah nonton, anak mengerjakan soal bergambar. Kalau jawabannya salah, ada video yang menjelaskan.</p>
       <div class="aksi">
         <a class="tombol js-cta" href="#harga">Mulai Belajar Sekarang</a>
@@ -310,13 +323,24 @@ fbq('track','ViewContent',{content_name:'Anak Pinter: Ngaji & Calistung',content
       </div>
     </div>
     <div class="layar">
-      <img class="bintang-maskot" src="lp/aset/hore.png" alt="">
       <div class="tv demo" id="demo">
         <button class="putar" type="button" aria-label="Putar video demo Anak Pinter (2 menit)">
           <img src="lp/aset/demo-poster.jpg" width="1280" height="720" fetchpriority="high" alt="Demo aplikasi Anak Pinter bareng Andi dan Intan">
           <span class="tombol-putar"></span><span class="lbl-putar">▶ Lihat demo 2 menit</span>
         </button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP PRODUK -->
+<section class="mockup-sek" aria-label="Tampilan aplikasi Anak Pinter">
+  <div class="wadah">
+    <div class="mockup">
+      <div class="tv"><img src="lp/aset/frame-ngaji-1.jpg" width="1280" height="720" loading="lazy" alt="Video materi Ngaji bareng Andi dan Intan"></div>
+      <div class="hp kiri"><img src="lp/aset/app-soal.jpg" width="360" height="780" loading="lazy" alt="Soal bergambar di aplikasi Anak Pinter"></div>
+      <div class="hp kanan"><img src="lp/aset/app-medali.jpg" width="360" height="780" loading="lazy" alt="Nilai dan medali di aplikasi Anak Pinter"></div>
+      <div class="gelembung">Video, soal, sampai medali 🏅</div>
     </div>
   </div>
 </section>
