@@ -272,9 +272,12 @@ footer b{color:#fff}
 </style>
 <!-- Meta Pixel -->
 <script>
+/* utm & fbclid dari iklan disimpan, dibawa ke checkout */
+let ekor = location.search; try { ekor = ekor || sessionStorage.getItem('ekor') || ''; sessionStorage.setItem('ekor', ekor); } catch {}
+{ const q = new URLSearchParams(ekor).get('fbclid'); if (q && !/_fbc=/.test(document.cookie)) document.cookie = `_fbc=fb.1.${Date.now()}.${q};path=/;max-age=7776000;SameSite=Lax`; }
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){if(arguments[0]==='init'){if(n.sudah[arguments[1]])return;n.sudah[arguments[1]]=1}n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.sudah={};/* init ganda (widget form.id) diabaikan */if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];n.disablePushState=true;t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1709266647497265');
@@ -627,7 +630,7 @@ const ATUR = {
     document.getElementById('harga-coret').textContent = ATUR.HARGA_CORET;
     document.getElementById('harga-ket').textContent = ATUR.KETERANGAN;
     beli.textContent = 'Beli Akses Sekarang';
-    beli.href = ATUR.LINK_BELI || ATUR.APP;
+    beli.href = ATUR.LINK_BELI ? ATUR.LINK_BELI + ekor : ATUR.APP;   // utm & fbclid ikut ke checkout
   } else {
     document.getElementById('blokHarga').hidden = true;
     beli.textContent = ATUR.TEKS_TOMBOL_GRATIS;
