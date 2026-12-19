@@ -9,9 +9,13 @@
 <link rel="icon" href="../lp/aset/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!-- Biar form cepat: app.js form.id cuma pemanggil embed-form.js (630 KB). Di sini filenya dipanggil dari awal, font & gaya nggak nahan tampilan -->
+<link rel="preload" href="https://cache.form.id/embed-form.js" as="script" fetchpriority="high">
+<link rel="preconnect" href="https://app.formulir.com" crossorigin>
+<link rel="preconnect" href="https://lebihfit.form.id">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <!-- form pemesanan (Mengantar / form.id) -->
-<link href="https://lebihfit.form.id/css/app.css" rel="stylesheet"/>
+<link href="https://lebihfit.form.id/css/app.css" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --krem:#FFF6E0;--krem2:#FFEFC9;--tinta:#1F2A44;--tinta2:#4A5672;--abu:#8C93A6;
@@ -156,13 +160,15 @@ const PIXEL = '1709266647497265', BARANG = { content_name: 'Anak Pinter: Ngaji &
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1709266647497265&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel -->
+<!-- harus di bawah pixel, biar pengaman pixel di atas kepasang duluan -->
+<script src="https://lebihfit.form.id/app.js" async></script>
 </head>
 <body class="ap">
 
 <header class="bar">
   <div class="wadah">
     <a class="kembali" href="../#harga">← <span>Kembali</span></a>
-    <a class="merek" href="../"><img src="../lp/aset/ikon-192.png" alt="">Anak Pinter</a>
+    <a class="merek" href="../"><img src="../lp/aset/ikon-co.webp" width="34" height="34" alt="">Anak Pinter</a>
     <span class="aman">🔒 Data aman</span>
   </div>
 </header>
@@ -177,7 +183,7 @@ const PIXEL = '1709266647497265', BARANG = { content_name: 'Anak Pinter: Ngaji &
   <div class="isi">
     <section class="kartu kform" aria-labelledby="judulForm">
       <div class="kepala">
-        <img src="../lp/aset/semangat.png" alt="">
+        <img src="../lp/aset/semangat-co.webp" width="58" height="58" alt="">
         <div>
           <h1 id="judulForm">Tinggal satu langkah lagi</h1>
           <p class="sub">Isi data Ayah/Bunda di bawah, lalu lanjut ke pembayaran.</p>
@@ -204,7 +210,7 @@ const PIXEL = '1709266647497265', BARANG = { content_name: 'Anak Pinter: Ngaji &
 
     <aside class="kartu ringkas" id="ringkas" aria-label="Ringkasan pesanan">
       <div class="foto">
-        <img src="../lp/aset/frame-ngaji-1.jpg" alt="Cuplikan video modul Ngaji">
+        <img src="../lp/aset/frame-ngaji-co.webp" alt="Cuplikan video modul Ngaji">
         <span class="pita">Hemat 35%</span>
       </div>
       <div class="badan">
@@ -229,7 +235,6 @@ const PIXEL = '1709266647497265', BARANG = { content_name: 'Anak Pinter: Ngaji &
 
 <footer class="kaki">© 2026 jadianakpinter · Anak Pinter</footer>
 
-<script src="https://lebihfit.form.id/app.js"></script>
 <script>
 /* lipat isi paket (HP) */
 (() => {

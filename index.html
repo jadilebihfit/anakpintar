@@ -636,6 +636,19 @@ const ATUR = {
     beli.textContent = ATUR.TEKS_TOMBOL_GRATIS;
     beli.href = ATUR.APP;
   }
+  // begitu orangnya scroll atau tombol beli disentuh, file form checkout diunduh duluan, jadi pas dibuka formnya udah siap
+  if (ATUR.HARGA && ATUR.LINK_BELI) {
+    let hangat = false;
+    const siapin = () => {
+      if (hangat || (navigator.connection && navigator.connection.saveData)) return; hangat = true;
+      const bisa = document.createElement('link').relList.supports('prefetch');   // iPhone belum bisa prefetch, jadi pakai fetch
+      for (const [href, as] of [[beli.href, 'document'], ['https://cache.form.id/embed-form.js', 'script'], ['https://lebihfit.form.id/app.js', 'script'], ['https://lebihfit.form.id/css/app.css', 'style']])
+        bisa ? document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href, as })) : as !== 'document' && fetch(href, { mode: 'no-cors' }).catch(() => {});
+    };
+    // mulai pas orangnya scroll, tapi nunggu LP kelar dimuat dulu biar LP-nya nggak ikut berat
+    addEventListener('scroll', () => document.readyState === 'complete' ? siapin() : addEventListener('load', siapin), { once: true, passive: true });
+    ['pointerover', 'touchstart', 'focus'].forEach(k => beli.addEventListener(k, siapin, { once: true, passive: true }));
+  }
   if (beli.getAttribute('href').startsWith('http')) { beli.target = '_blank'; beli.rel = 'noopener'; }
 })();
 
