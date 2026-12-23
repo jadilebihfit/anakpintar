@@ -62,7 +62,7 @@ let laju = (() => { try { const x = +localStorage.getItem(KUNCI_LAJU); return LA
 const teksLaju = x => String(x).replace('.', ',') + 'x';
 const isiLaju = () => LAJU.map(x => `<button type="button" data-laju="${x}" aria-pressed="${x === laju}">${x === 1 ? 'Normal' : teksLaju(x)}</button>`).join('');
 function bungkusVideo(video) {
-  return `<div class="vid-laju">${video}<div class="laju"><button type="button" class="laju-buka" aria-expanded="false" aria-label="Kecepatan video">⚡ <span>${teksLaju(laju)}</span></button><div class="laju-menu" role="group" aria-label="Pilih kecepatan video" hidden>${isiLaju()}</div></div></div>`;
+  return `<div class="vid-laju">${video}<div class="laju"><b class="laju-judul"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 18a9 9 0 1 1 15 0M12 14l4-5"/><circle cx="12" cy="14" r="1.6"/></svg>Kecepatan video</b><button type="button" class="laju-buka" aria-expanded="false" aria-label="Ubah kecepatan video"><span>${teksLaju(laju)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="laju-menu" role="group" aria-label="Pilih kecepatan video" hidden>${isiLaju()}</div></div></div>`;
 }
 function terapkanLaju(v) { v.defaultPlaybackRate = laju; if (v.playbackRate !== laju) v.playbackRate = laju; }
 function tutupLaju(kecuali) { document.querySelectorAll('.laju-menu:not([hidden])').forEach(m => { if (m !== kecuali) { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); } }); }
