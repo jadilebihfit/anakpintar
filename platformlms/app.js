@@ -49,12 +49,40 @@ const poster = id => `data/poster/${id}.jpg`;
 // Video & lembar kerja diambil dari Cloudflare (Worker anakpinter-video + R2, sumber: ../r2).
 // Cuma kalau dibuka lewat serve.js lokal (port 4325) pakai server yang sama.
 const SERVER_VIDEO = 'https://anakpinter-video.anakpinter-r2.workers.dev/';
-const SERVER = location.port === '4325' ? '' : SERVER_VIDEO;
+const SERVER = location.port === '4325' ? location.origin + '/' : SERVER_VIDEO;
 async function pasangSrc(v, id, file) {
   try { const r = await fetch(SERVER + 'api/video?f=' + encodeURIComponent(id + '/' + file)); const j = await r.json(); if (j.url) { v.src = SERVER ? new URL(j.url, SERVER).href : j.url; return; } } catch {}
   v.outerHTML = '<p class="kosong">Video belum bisa diputar. Pastikan aplikasi dibuka lewat server Anak Pinter.</p>';
 }
-const tagVideo = (idEl, extra = '') => `<video id="${idEl}" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback ${extra}></video>`;
+const tagVideo = (idEl, extra = '') => bungkusVideo(`<video id="${idEl}" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback ${extra}></video>`);
+
+/* ---------------- kecepatan video (kayak YouTube), berlaku & diingat untuk semua video ---------------- */
+const LAJU = [.5, .75, 1, 1.25, 1.5, 1.75, 2], KUNCI_LAJU = 'anakpinter.laju';
+let laju = (() => { try { const x = +localStorage.getItem(KUNCI_LAJU); return LAJU.includes(x) ? x : 1; } catch { return 1; } })();
+const teksLaju = x => String(x).replace('.', ',') + 'x';
+const isiLaju = () => LAJU.map(x => `<button type="button" data-laju="${x}" aria-pressed="${x === laju}">${x === 1 ? 'Normal' : teksLaju(x)}</button>`).join('');
+function bungkusVideo(video) {
+  return `<div class="vid-laju">${video}<div class="laju"><button type="button" class="laju-buka" aria-expanded="false" aria-label="Kecepatan video">⚡ <span>${teksLaju(laju)}</span></button><div class="laju-menu" role="group" aria-label="Pilih kecepatan video" hidden>${isiLaju()}</div></div></div>`;
+}
+function terapkanLaju(v) { v.defaultPlaybackRate = laju; if (v.playbackRate !== laju) v.playbackRate = laju; }
+function tutupLaju(kecuali) { document.querySelectorAll('.laju-menu:not([hidden])').forEach(m => { if (m !== kecuali) { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); } }); }
+function setLaju(x) {
+  laju = x; try { localStorage.setItem(KUNCI_LAJU, x); } catch {}
+  document.querySelectorAll('.vid-laju video').forEach(terapkanLaju);
+  document.querySelectorAll('.laju-buka span').forEach(s => { s.textContent = teksLaju(x); });
+  document.querySelectorAll('[data-laju]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.laju === x)));
+}
+document.addEventListener('click', e => {
+  const buka = e.target.closest('.laju-buka'), pilih = e.target.closest('[data-laju]');
+  if (buka) { const m = buka.nextElementSibling; tutupLaju(m); m.hidden = !m.hidden; buka.setAttribute('aria-expanded', String(!m.hidden)); return; }
+  if (pilih) setLaju(+pilih.dataset.laju);
+  tutupLaju();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupLaju(); });
+// event video tidak menggelembung, jadi ditangkap di fase capture (video dibuat belakangan pun kena)
+for (const ev of ['loadstart', 'loadedmetadata', 'play']) document.addEventListener(ev, e => { if (e.target.closest?.('.vid-laju')) terapkanLaju(e.target); }, true);
+// kecepatan diganti dari menu bawaan browser (misal waktu layar penuh) -> ikut disimpan
+document.addEventListener('ratechange', e => { const v = e.target; if (v.closest?.('.vid-laju') && v.readyState > 0 && v.playbackRate !== laju && LAJU.includes(v.playbackRate)) setLaju(v.playbackRate); }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest('video')) e.preventDefault(); });
 
 /* ---------------- tampilan umum ---------------- */
@@ -86,7 +114,7 @@ function beranda() {
   ${kartuPasang()}
   ${typeof kartuMain === 'function' ? kartuMain() : ''}
   <section class="lanjut">
-    <div class="vid-tut"><video controls playsinline preload="none" poster="data/tutorial.jpg" src="data/tutorial.mp4"></video></div>
+    <div class="vid-tut">${bungkusVideo('<video controls playsinline preload="none" poster="data/tutorial.jpg" src="data/tutorial.mp4"></video>')}</div>
     <div><small>VIDEO TUTORIAL · TONTON DULU, YA</small><h3>Cara pakai Anak Pinter</h3>
       <span class="lencana">🎬 Bareng Andi & Intan · 3:56</span>
       <ol class="alur-mini"><li>Tonton video</li><li>Rangkuman bersama Ayah/Bunda</li><li>Kerjakan soal</li><li>Lihat pembahasan</li><li>Dapat nilai & medali</li><li>Main 10 menit, belajar 30 menit, main lagi</li></ol>
@@ -156,7 +184,7 @@ function pasangVideo(m) {
   // "sudah ditonton" = benar-benar diputar ≥ 85% durasi (lompat ke akhir tidak dihitung)
   let t0 = 0, akhir = 0; d.detik ||= 0;
   v.addEventListener('timeupdate', () => {
-    const dt = v.currentTime - akhir; akhir = v.currentTime; if (dt > 0 && dt < 1.5 && !v.paused) d.detik += dt;
+    const dt = v.currentTime - akhir; akhir = v.currentTime; if (dt > 0 && dt < 1.5 * Math.max(1, v.playbackRate) && !v.paused) d.detik += dt;
     if (!d.tonton && v.duration && d.detik >= v.duration * .85) { d.tonton = true; d.posisi = v.currentTime; simpan(); render(); return; }
     if (Date.now() - t0 > 3000) { t0 = Date.now(); d.posisi = v.currentTime; simpan(); }
     $('#babbar')?.querySelectorAll('button').forEach((b, i, a) => b.classList.toggle('aktif', v.currentTime >= +b.dataset.t && (i === a.length - 1 || v.currentTime < +a[i + 1].dataset.t)));
@@ -496,10 +524,11 @@ async function unduhLK(btn, q, nama) {
   } catch { btn.innerHTML = '⚠ Gagal, coba lagi'; }
   setTimeout(() => { btn.innerHTML = asli; btn.disabled = false; }, 2500);
 }
-fetch('data/lembar.json').then(r => r.json()).then(j => { LKK = j; if (/^#\/(lembar|beranda)|^$|^#$/.test(location.hash)) render(); }).catch(() => {});
+fetch('data/lembar.json').then(r => r.json()).then(j => { LKK = j; if (K.length && /^#\/(lembar|beranda)|^$|^#$/.test(location.hash)) render(); }).catch(() => {});
 
 /* ---------------- router ---------------- */
 function render() {
+  if (!K.length) return;   // belum masuk pakai kode akses
   const [jalur, qs] = (location.hash.slice(1) || '/beranda').split('?'), q = new URLSearchParams(qs), b = jalur.split('/').filter(Boolean);
   document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('aktif', a.dataset.r === (b[0] === 'm' ? 'modul' : b[0])));
   if (b[0] !== 'm' || b[2] !== 'lt') L = null;
@@ -520,9 +549,44 @@ function render() {
   if (typeof jamMain === 'function') jamMain();
 }
 addEventListener('hashchange', () => { scrollTo(0, 0); render(); });
-fetch('data/katalog.json').then(r => r.json()).then(k => {
+/* ---------------- kode akses ----------------
+   katalog.bin (soal, rangkuman, daftar modul) terenkripsi AES-GCM; kuncinya dibungkus per kode di kunci.json.
+   Kode dibuat di ../kode.js (di luar repo). Sekali masuk, kuncinya diingat di perangkat ini. */
+const KUNCI_AKSES = 'anakpinter.akses', dariB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const ingatAkses = v => { try { v ? localStorage.setItem(KUNCI_AKSES, v) : localStorage.removeItem(KUNCI_AKSES); } catch {} };
+const ambilBin = async u => { const r = await fetch(u); if (!r.ok) throw Error('jaringan'); return new Uint8Array(await r.arrayBuffer()); };
+const bukaSandi = async (kunci, isi) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: isi.subarray(0, 12) }, await crypto.subtle.importKey('raw', kunci, 'AES-GCM', false, ['decrypt']), isi.subarray(12)));
+async function masukKelas(k) {
+  const bin = await ambilBin('data/katalog.bin'), isiK = await bukaSandi(dariB64(k), bin).catch(() => { throw Error('kunci'); });
+  ingatAkses(k); $('#gerbang')?.remove(); mulaiKelas(JSON.parse(new TextDecoder().decode(isiK)));
+}
+function gerbang(pesan = '') {
+  if (!$('#gerbang')) {
+    document.body.insertAdjacentHTML('beforeend', `<div class="gerbang" id="gerbang"><form class="gerbang-kotak"><img src="ikon/ikon-192.png" alt=""><h1>Masukkan kode akses</h1>
+      <p>Kodenya ada di pesan yang Ayah/Bunda terima setelah membeli. Cukup sekali di perangkat ini.</p>
+      <label for="kodeAkses">Kode akses</label><input class="isian" id="kodeAkses" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required>
+      <p class="gerbang-pesan" role="alert"></p><button class="tombol toska">Buka Anak Pinter</button><small>Belum punya? <a href="../">Lihat Anak Pinter</a></small></form></div>`);
+    $('#gerbang form').addEventListener('submit', cekKode);
+  }
+  $('.gerbang-pesan').textContent = pesan; const b = $('#gerbang button'); b.disabled = false; b.textContent = 'Buka Anak Pinter';
+}
+async function cekKode(e) {
+  e.preventDefault(); const kode = $('#kodeAkses').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), b = $('#gerbang button');
+  if (kode.length !== 12) return gerbang('Kodenya 12 huruf dan angka. Coba cek lagi, ya.');
+  b.disabled = true; b.textContent = 'Sedang dicek…'; $('.gerbang-pesan').textContent = '';
+  try {
+    const D = JSON.parse(new TextDecoder().decode(await ambilBin('data/kunci.json')));
+    const t = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: dariB64(D.garam), iterations: D.putaran }, await crypto.subtle.importKey('raw', new TextEncoder().encode(kode), 'PBKDF2', false, ['deriveBits']), 384));
+    const w = D.daftar[[...t.subarray(0, 16)].map(x => x.toString(16).padStart(2, '0')).join('')];
+    if (!w) return gerbang('Kodenya tidak cocok. Cek lagi hurufnya, atau salin langsung dari pesannya.');
+    await masukKelas(btoa(String.fromCharCode(...await bukaSandi(t.subarray(16), dariB64(w)))));
+  } catch (x) { gerbang(x.message === 'kunci' ? 'Aplikasinya baru diperbarui. Tunggu beberapa menit, lalu coba lagi.' : 'Gagal tersambung. Cek internetnya, lalu coba lagi.'); }
+}
+function mulaiKelas(k) {
   K = k; render();
   if (!P.nama) modal(`<div style="text-align:center"><img src="${ilus('hore')}" width="150" alt=""><h2 style="font-size:30px">Assalamu'alaikum!</h2><p style="font-weight:700">Siapa nama anak yang mau belajar hari ini?</p>
     <input class="isian" id="namaAwal" placeholder="Nama panggilan" style="text-align:center;margin:8px 0 14px"><button class="tombol toska" onclick="P.nama=$('#namaAwal').value.trim()||'Anak Pinter';simpan();tutupModal();render()">Mulai belajar →</button></div>`);
-});
+}
+{ let k = null; try { k = localStorage.getItem(KUNCI_AKSES); } catch {}
+  if (!k) gerbang(); else masukKelas(k).catch(x => { if (x.message === 'kunci') { ingatAkses(null); gerbang('Aksesnya baru diperbarui. Masukkan kodenya sekali lagi, ya.'); } else gerbang('Gagal tersambung. Cek internetnya, lalu muat ulang halaman ini.'); }); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

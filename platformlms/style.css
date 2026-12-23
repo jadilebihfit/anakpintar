@@ -328,3 +328,19 @@ main{min-width:0;overflow-x:clip} video,img,canvas{max-width:100%}
 .lk-kertas{aspect-ratio:210/297;background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(31,42,68,.14);display:grid;place-items:center;overflow:hidden;color:var(--abu);font-weight:700}
 .lk-kertas.ok{cursor:zoom-in} .lk-kertas img{width:100%;height:100%;display:block}
 @media (max-width:600px){ .lk-beranda .tombol{display:none} .lk-gab{flex-wrap:wrap} .lk-hal{grid-template-columns:1fr} }
+
+/* tombol kecepatan video */
+.vid-laju{position:relative} .vid-tut .vid-laju{height:100%} .bahas-vid .vid-laju{margin-top:12px} .bahas-vid .vid-laju video{margin-top:0}
+.vid-laju>.laju{position:absolute;top:10px;right:10px;left:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.laju button{pointer-events:auto;font:800 14px/1 var(--badan);color:#fff;border:0;cursor:pointer;min-height:36px;border-radius:999px;padding:0 13px}
+.laju .laju-buka{background:rgba(20,26,44,.78)}
+.laju-menu{pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(20,26,44,.92);border-radius:16px;padding:7px;width:min(300px,100%)}
+.laju-menu button{background:rgba(255,255,255,.14);padding:0 4px;border-radius:10px} .laju-menu button[aria-pressed=true]{background:var(--kuning);color:var(--tinta)}
+.laju button:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.vid-laju:not(:has(video)) .laju{display:none}
+/* gerbang kode akses */
+.gerbang{position:fixed;inset:0;z-index:50;background:var(--krem);display:grid;place-items:center;padding:20px;overflow:auto}
+.gerbang-kotak{background:#fff;border-radius:26px;box-shadow:var(--bayang);padding:28px;width:min(420px,100%);display:grid;gap:12px}
+.gerbang-kotak img{width:84px;height:84px} .gerbang-kotak h1{font-size:28px;margin:0} .gerbang-kotak p{margin:0;font-weight:700;color:var(--tinta2)} .gerbang-kotak label{font-weight:800}
+.gerbang-kotak .isian{text-transform:uppercase;font-weight:800;letter-spacing:.04em;min-width:0} .gerbang-kotak .gerbang-pesan{color:#B52A18} .gerbang-pesan:empty{display:none}
+.gerbang-kotak button:disabled{opacity:.65} .gerbang-kotak small{color:var(--tinta2);font-weight:700} .gerbang-kotak small a{text-decoration:underline}

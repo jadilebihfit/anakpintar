@@ -5,7 +5,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PORT = +process.env.PORT || 4325, APP = __dirname, MODUL = path.join(__dirname, '../modul'), LK = path.join(__dirname, '../lembar-kerja');
 const RAHASIA = process.env.AP_RAHASIA || crypto.randomBytes(32).toString('hex'), BERLAKU = 3 * 3600e3;
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.bin': 'application/octet-stream', '.mp4': 'video/mp4',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 // Halaman dari luar yang boleh memutar video (mis. GitHub Pages / domain sendiri), pisahkan koma: AP_ORIGIN=https://jadilebihfit.github.io
 const IZIN = (process.env.AP_ORIGIN || '').split(',').map(s => s.trim().replace(/\/$/, '')).filter(Boolean);

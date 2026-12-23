@@ -1,4 +1,4 @@
-// Kumpulkan data semua modul -> app/platformlms/data/katalog.json (+ poster tiap modul). Jalankan ulang setiap ada modul baru.
+// Kumpulkan data semua modul -> sumber/katalog.json, lalu dienkripsi jadi app/platformlms/data/katalog.bin (+ poster tiap modul). Jalankan ulang setiap ada modul baru.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const AKAR = path.join(__dirname, '..'), MODUL = path.join(AKAR, 'modul'), OUT = path.join(__dirname, 'platformlms/data');
 fs.mkdirSync(path.join(OUT, 'poster'), { recursive: true });
@@ -29,5 +29,6 @@ for (const m of DAFTAR) {
   katalog.push({ id: m.id, judul: m.judul, bagian: m.bagian, level: m.level, gaya: m.gaya, durasi: Math.round(durasi(path.join(dir, 'materi.mp4'))),
     subtopik: soal.subtopik.map((s, i) => ({ judul: s.judul, mulai: mulai ? mulai[i] : null, rangkuman: rk ? rk[i] : null, soal: s.soal })) });
 }
-fs.writeFileSync(path.join(OUT, 'katalog.json'), JSON.stringify(katalog));
+const kode = require('../kode.js');   // di luar repo: katalog polos & kode akses nggak pernah ikut ke-push
+fs.writeFileSync(kode.KATALOG, JSON.stringify(katalog)); kode.kunci();
 console.log(katalog.length, 'modul ·', katalog.reduce((a, m) => a + m.subtopik.length, 0), 'sub-topik ·', katalog.filter(m => m.subtopik.every(s => s.rangkuman)).length, 'modul sudah ada rangkuman');
